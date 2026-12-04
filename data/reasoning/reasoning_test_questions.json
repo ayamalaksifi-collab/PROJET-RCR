@@ -1,0 +1,37 @@
+[
+  {
+    "test_id": "R01",
+    "question": "L'ibuprofène est-il contre-indiqué pendant la grossesse ?",
+    "expected_intent": "contraindication",
+    "expected_medicine_id": "M002",
+    "purpose": "Successful evidence-backed contraindication route."
+  },
+  {
+    "test_id": "R02",
+    "question": "Le tramadol est-il contre-indiqué avec certains médicaments ?",
+    "expected_intent": "contraindication",
+    "expected_medicine_id": "M010",
+    "purpose": "Successful route where the graph is searched for a second medicine."
+  },
+  {
+    "test_id": "R03",
+    "question": "Dans quel cas utilise-t-on l'ibuprofène ?",
+    "expected_intent": "indication",
+    "expected_medicine_id": "M002",
+    "purpose": "Safe no-evidence result until indication edges exist."
+  },
+  {
+    "test_id": "R04",
+    "question": "Peut-on associer l'ibuprofène et la warfarine ?",
+    "expected_intent": "interaction",
+    "expected_medicine_id": "M002",
+    "purpose": "Safe no-evidence result until interaction edges exist."
+  },
+  {
+    "test_id": "R05",
+    "question": "Ce médicament est-il interdit pendant la grossesse ?",
+    "expected_intent": "contraindication",
+    "expected_medicine_id": null,
+    "purpose": "Safe uncertainty when no medicine is named."
+  }
+]
