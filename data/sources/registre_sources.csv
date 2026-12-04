@@ -1,0 +1,6 @@
+﻿source_id,source,officielle,url,methode_collecte,nb_documents,nb_medicaments,premiere_collecte,derniere_collecte
+SRC_ANPP,ANPP - RCP (Algérie),oui,https://rcp.anpp.dz/,main,1,1,2026-11-20,2026-11-20
+SRC_DAILYMED,DailyMed - NIH/NLM (USA),oui,https://dailymed.nlm.nih.gov/,main,29,29,2026-11-20,2026-11-25
+SRC_BDPM,Base de données publique des médicaments (France),oui,https://base-donnees-publique.medicaments.gouv.fr/,main,77,38,2026-11-20,2026-11-25
+SRC_SG,National Drug Formulary Singapore,à vérifier,,main,1,1,2026-11-20,2026-11-20
+SRC_AUTRE,Source à identifier,à vérifier,,main,1,1,2026-11-20,2026-11-20
