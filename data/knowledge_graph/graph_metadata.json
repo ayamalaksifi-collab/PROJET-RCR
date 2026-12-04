@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-11-27T19:36:45.090842+00:00",
+  "generated_at_utc": "2026-12-04T02:58:42.855868+00:00",
   "generator": "scripts/build_knowledge_graph.py",
   "ontology": "data/knowledge_graph/ontology.json",
   "inputs": [
@@ -8,34 +8,38 @@
     "data/processed/nomenclature_working.json",
     "data/processed/clinical_passages.jsonl"
   ],
-  "scope": "Baseline identity, nomenclature-product, document and passage graph. Clinical candidate relations are not generated in this baseline.",
+  "scope": "Baseline identity, nomenclature-product, document and passage graph with source-traceable, unverified RCP section 4.1 indication and section 4.5 interaction candidates.",
   "counts": {
     "medicine_nodes_expected": 40,
     "medicine_nodes_with_documents": 40,
     "source_document_nodes": 108,
     "passage_nodes": 6414,
-    "total_nodes": 8569,
-    "total_edges": 8741,
+    "total_nodes": 9072,
+    "total_edges": 9348,
     "node_types": {
       "Brand": 619,
+      "Contraindication": 98,
       "DCI": 40,
+      "Indication": 51,
+      "InteractionTerm": 452,
       "Medicine": 40,
       "Passage": 6414,
       "PharmaceuticalForm": 131,
       "Registration": 1015,
       "SourceDocument": 108,
-      "Strength": 104,
-      "Contraindication": 98
+      "Strength": 104
     },
     "relation_types": {
       "contains_passage": 6414,
       "has_brand": 619,
+      "has_contraindication": 123,
       "has_dci": 40,
       "has_form": 255,
+      "has_indication": 54,
       "has_registration": 1015,
       "has_source_document": 108,
       "has_strength": 167,
-      "has_contraindication": 123
+      "interacts_with": 553
     }
   },
   "validation": {
@@ -43,8 +47,8 @@
     "all_40_medicines_have_source_document": true,
     "duplicate_passage_ids": [],
     "documents_linked_to_multiple_medicines": {},
-    "clinical_edges_generated": 0,
-    "clinical_edge_policy": "Clinical candidate edges require a later section-aware extraction and remain extracted_not_manually_verified until manually checked."
+    "clinical_edges_generated": 730,
+    "clinical_edge_policy": "Clinical candidate relations retain source passage evidence and remain extracted_not_manually_verified until a human reviewer checks them."
   },
   "clinical_extraction": {
     "contraindications": {
@@ -62,6 +66,28 @@
       "method": "section_4_3_conservative_bullet_rule",
       "verification_status": "extracted_not_manually_verified",
       "scope_note": "Only clear bullet items were extracted. Non-list, fragmentary or suspicious content was routed to review_queue.jsonl."
+    },
+    "indications": {
+      "passages_seen": 37,
+      "documents_seen": 29,
+      "medicines_seen": 21,
+      "candidate_occurrences": 82,
+      "unique_candidate_nodes": 51,
+      "candidate_relations": 54,
+      "review_items_created": 17,
+      "method": "section_4_1_conservative_candidate_rules",
+      "verification_status": "extracted_not_manually_verified"
+    },
+    "interactions": {
+      "passages_seen": 374,
+      "documents_seen": 49,
+      "medicines_seen": 30,
+      "candidate_occurrences": 986,
+      "unique_candidate_nodes": 452,
+      "candidate_relations": 553,
+      "review_items_created": 108,
+      "method": "section_4_5_heading_candidate_rules",
+      "verification_status": "extracted_not_manually_verified"
     }
   }
 }
