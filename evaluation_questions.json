@@ -247,5 +247,54 @@
     ],
     "source_of_judgement": "RCP ibuprofène Almus 400 mg, section 4.3, page 3",
     "review_status": "manually_verified"
+  },
+
+  {
+    "question_id": "Q16",
+    "question": "L'ibuprofène 400 mg peut-il être pris en cas d'insuffisance rénale sévère ?",
+    "medicine_id": "M002",
+    "standardized_dci": "ibuprofène",
+    "category": "contraindication",
+    "question_style": "paraphrased",
+    "expected_retrieval_chunk_ids": [
+      "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01-04"
+    ],
+    "expected_parent_passage_ids": [
+      "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01"
+    ],
+    "source_of_judgement": "RCP ibuprofène Almus 400 mg, section 4.3, page 3",
+    "review_status": "manually_verified"
+  },
+  {
+    "question_id": "Q17",
+    "question": "Le diclofénac Arrow 50 mg est-il autorisé chez un patient dont les reins fonctionnent très mal ?",
+    "medicine_id": "M003",
+    "standardized_dci": "diclofénac",
+    "category": "contraindication",
+    "question_style": "paraphrased",
+    "expected_retrieval_chunk_ids": [
+      "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-008-01-05"
+    ],
+    "expected_parent_passage_ids": [
+      "RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-008-01"
+    ],
+    "source_of_judgement": "RCP diclofénac Arrow 50 mg, section 4.3, page 3",
+    "review_status": "manually_verified"
+  },
+  {
+    "question_id": "Q18",
+    "question": "Le piroxicam 20 mg est-il contre-indiqué en cas d'insuffisance rénale sévère ?",
+    "medicine_id": "M008",
+    "standardized_dci": "piroxicam",
+    "category": "contraindication",
+    "question_style": "lexical",
+    "expected_retrieval_chunk_ids": [
+      "RET-RCP-M008-PIROXICAM_BIOGARAN_20_MG_GELULE_RCP-5cb65d005a-008-02-02"
+    ],
+    "expected_parent_passage_ids": [
+      "RCP-M008-PIROXICAM_BIOGARAN_20_MG_GELULE_RCP-5cb65d005a-008-02"
+    ],
+    "source_of_judgement": "RCP piroxicam Biogaran 20 mg, section 4.3, page 3",
+    "review_status": "manually_verified"
   }
-]
+  ]

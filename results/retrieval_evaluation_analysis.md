@@ -1,9 +1,8 @@
 # Analyse de l'évaluation du retrieval (BM25 vs recherche sémantique)
 
-Jeu de 15 questions (Q01–Q15), top-k = 3, métriques Hit@3 et MRR@3.
-Source des résultats : `results/retrieval_evaluation.json` et `results/retrieval_evaluation.csv`.
-Ground truth : `evaluation_questions.json` (scoring par identifiant exact de chunk).
-
+Jeu de 15 questions (Q01–Q15), top-k = 3, métriques Hit@3 et MRR@3. Une extension à 18 questions (Q16–Q18, questions rénales) est présentée séparément en section 8.
+Source des résultats (Q01–Q15) : `results/retrieval_evaluation_q01-q15.json` et `results/retrieval_evaluation_q01-q15.csv`. Les fichiers `results/retrieval_evaluation.json` et `.csv` correspondent au run étendu à 18 questions (section 8).
+Ground truth : `evaluation_questions_q01-q15.json` (15 questions) et `evaluation_questions.json` (18 questions), scoring par identifiant exact de chunk.
 ## 1. Résultats agrégés
 
 | Métrique | BM25 | Sémantique |
@@ -70,12 +69,25 @@ Sur ce jeu de 15 questions, BM25 (11/15, MRR@3 = 0,689) et la recherche sémanti
 - Les causes des échecs sont établies à partir du texte des chunks attendus (`retrieval_chunks.jsonl`) et des top-3 retournés. Elles n'ont pas été testées par ablation.
 - BM25 et la recherche sémantique indexent le même champ, `embedding_text` (DCI + section + texte du passage), d'après `build_bm25_index.py` et `build_semantic_index.py`. La différence entre les deux méthodes ne vient donc pas du texte indexé.
 - Les deux méthodes reçoivent le même filtre : `medicine_id` de la question (`evaluate_retrieval.py`, lignes 115-122), appliqué avant le classement dans `build_bm25_index.py` et `build_semantic_index.py`. Ce filtre porte sur la DCI (ex. M006) et non sur le RCP : plusieurs RCP d'une même DCI restent en concurrence, ce qui explique les confusions de produit de Q05 et Q06.
-- L'effet de la correction sur les contre-indications rénales n'a pas été mesuré sur ce jeu de questions (Q01–Q15 ne contient aucune question rénale).
+- Aucune mesure avant/après n'est conservée pour les « 3 questions rénales » : le jeu Q01–Q15 n'en contient pas, et l'audit du graphe (`results/knowledge_graph_manual_audit.csv`, un seul commit `baf114a`) ne contient que trois arêtes « insuffisance rénale sévère » (M002, M003, M008) sans verdict manuel. Pour y répondre, trois questions rénales ont été ajoutées (Q16–Q18, section 8) : il s'agit d'une première mesure, pas d'un avant/après.
 
 ## 7. Reproductibilité
 
 ```bash
-python scripts/evaluate_retrieval.py --questions evaluation_questions.json --top-k 3
+python scripts/evaluate_retrieval.py --questions evaluation_questions_q01-q15.json --top-k 3   # 15 questions
+python scripts/evaluate_retrieval.py --questions evaluation_questions.json --top-k 3            # 18 questions
 ```
 
-Sorties : `results/retrieval_evaluation.json` et `results/retrieval_evaluation.csv`.
+Chaque run écrase `results/retrieval_evaluation.json` et `.csv`. Les sorties du run à 15 questions sont conservées dans `results/retrieval_evaluation_q01-q15.json` et `.csv`.
+
+## 8. Extension du jeu : Q16–Q18 (questions rénales)
+
+Trois questions sur l'insuffisance rénale sévère ont été ajoutées (M002, M003, M008). **Précautions :** elles ont été écrites après lecture des chunks attendus (risque de biais), et il s'agit d'une première mesure, pas d'un avant/après. Les chiffres officiels restent ceux des 15 premières questions (section 1).
+
+| Q | BM25 : Hit / rang / RR | Sémantique : Hit / rang / RR | Cause (d'après les top-3) |
+|---|---|---|---|
+| Q16 | 0 / – / 0 | 0 / – / 0 | Le chunk attendu (4.3) mêle plusieurs contre-indications et « insuffisance rénale sévère » n'en occupe que la fin. BM25 renvoie des chunks 5.1 et 4.6 puis le chunk titre ; la sémantique renvoie des chunks 4.4 sur la surveillance des fonctions rénales. |
+| Q17 | 0 / – / 0 | 0 / – / 0 | **Écart de vocabulaire** : « reins fonctionnent très mal » vs « insuffisance rénale sévère ». BM25 renvoie le chunk titre en rang 2 ; la sémantique renvoie en rang 3 un chunk de 4.2 d'un autre RCP diclofénac (Delbert 75 mg) sur l'insuffisance rénale. |
+| Q18 | 1 / 2 / 0.50 | 0 / – / 0 | La sémantique renvoie des chunks 5.2 et 4.5 qui recoupent « piroxicam 20 mg ». Le top-1 BM25 est un chunk 4.3 d'un autre RCP piroxicam (solution injectable, `…bcc9245cfc…`) contenant aussi « insuffisance rénale sévère » : la question ne précise pas la forme, donc le ground truth n'a pas été modifié ; avec cet identifiant accepté, le RR de BM25 serait 1,0. |
+
+Agrégats sur 18 questions : BM25 Hit@3 = 66,67 % (12/18), MRR@3 = 0,6019 ; sémantique Hit@3 = 55,56 % (10/18), MRR@3 = 0,5000. L'écart passe à deux questions, ce qui reste trop faible pour conclure. Les causes ci-dessus viennent de la lecture des top-3 et n'ont pas été testées par ablation.

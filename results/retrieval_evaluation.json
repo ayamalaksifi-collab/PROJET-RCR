@@ -1,14 +1,14 @@
 {
   "summary": {
-    "question_count": 15,
+    "question_count": 18,
     "top_k": 3,
     "bm25": {
-      "hit@3": 0.7333333333333333,
-      "mrr@3": 0.6888888888888888
+      "hit@3": 0.6666666666666666,
+      "mrr@3": 0.6018518518518517
     },
     "semantic": {
-      "hit@3": 0.6666666666666666,
-      "mrr@3": 0.6
+      "hit@3": 0.5555555555555556,
+      "mrr@3": 0.5
     },
     "note": "A question is a hit if at least one expected chunk appears in the top-k. MRR uses the rank of the first expected chunk."
   },
@@ -1424,6 +1424,288 @@
             "page_start": 6,
             "page_end": 6,
             "text": "Au cours de traitements prolongés, il est recommandé de contrôler la formule sanguine, les fonctions hépatiques et rénales. Ce médicament contient moins de 1 mmol (23 mg) de sodium par dose, c’est-à-dire qu’il est essentiellement « sans sodium »."
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q16",
+      "question": "L'ibuprofène 400 mg peut-il être pris en cas d'insuffisance rénale sévère ?",
+      "medicine_id": "M002",
+      "expected_retrieval_chunk_ids": [
+        "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01-04"
+      ],
+      "bm25": {
+        "hit_at_k": 0,
+        "reciprocal_rank": 0.0,
+        "first_relevant_rank": null,
+        "top_results": [
+          {
+            "rank": 1,
+            "score": 18.575827,
+            "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-016-02-02",
+            "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-016-02",
+            "medicine_id": "M002",
+            "standardized_dci": "ibuprofène",
+            "section": "5.1. Propriétés pharmacodynamiques",
+            "page_start": 14,
+            "page_end": 14,
+            "text": "Des études pharmacodynamiques ont montré une diminution de l'effet de l'acide acétylsalicylique sur la formation du thromboxane ou sur l'agrégation plaquettaire lorsque l'ibuprofène à la dose de 400 mg était pris dans les 8 heures qui précédaient la prise de 81 mg d'acide acétylsalicylique à libération"
+          },
+          {
+            "rank": 2,
+            "score": 18.267206,
+            "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-02-02",
+            "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-02",
+            "medicine_id": "M002",
+            "standardized_dci": "ibuprofène",
+            "section": "4.6. Fertilité, grossesse et allaitement",
+            "page_start": 10,
+            "page_end": 10,
+            "text": "fœtale) : oligoamnios (le plus souvent réversible à l'arrêt du traitement), voire anamnios en particulier lors d'une exposition prolongée. o à la naissance, une insuffisance rénale (réversible ou non) peut persister en particulier en cas d'exposition tardive et prolongée (avec un risque d'hyperkaliémie sévère retardée)."
+          },
+          {
+            "rank": 3,
+            "score": 17.407073,
+            "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-002-01-01",
+            "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-002-01",
+            "medicine_id": "M002",
+            "standardized_dci": "ibuprofène",
+            "section": "1. DENOMINATION DU MEDICAMENT",
+            "page_start": 1,
+            "page_end": 1,
+            "text": "1. DENOMINATION DU MEDICAMENT IBUPROFENE ALMUS 400 mg, comprimé pelliculé"
+          }
+        ]
+      },
+      "semantic": {
+        "hit_at_k": 0,
+        "reciprocal_rank": 0.0,
+        "first_relevant_rank": null,
+        "top_results": [
+          {
+            "rank": 1,
+            "score": 0.8674,
+            "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-009-11-05",
+            "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-009-11",
+            "medicine_id": "M002",
+            "standardized_dci": "ibuprofène",
+            "section": "4.4. Mises en garde spéciales et précautions d'emploi",
+            "page_start": 6,
+            "page_end": 6,
+            "text": "Au cours de traitements prolongés, il est recommandé de contrôler la formule sanguine, les fonctions hépatiques et rénales. Ce médicament contient moins de 1 mmol (23 mg) de sodium par dose, c’est-à-dire qu’il est essentiellement « sans sodium »."
+          },
+          {
+            "rank": 2,
+            "score": 0.831484,
+            "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-009-11-03",
+            "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-009-11",
+            "medicine_id": "M002",
+            "standardized_dci": "ibuprofène",
+            "section": "4.4. Mises en garde spéciales et précautions d'emploi",
+            "page_start": 6,
+            "page_end": 6,
+            "text": "à 20 mg par semaine, avec les héparines de bas poids moléculaire et apparentés et les héparines non fractionnées (aux doses curatives et/ou chez le sujet âgé), avec le pemetrexed, chez les patients ayant une fonction rénale faible à modérée (voir rubrique 4.5)."
+          },
+          {
+            "rank": 3,
+            "score": 0.804914,
+            "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-016-02-04",
+            "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-016-02",
+            "medicine_id": "M002",
+            "standardized_dci": "ibuprofène",
+            "section": "5.1. Propriétés pharmacodynamiques",
+            "page_start": 14,
+            "page_end": 14,
+            "text": "En ce qui concerne l'ibuprofène utilisé de façon occasionnelle, la survenue d'un effet cliniquement pertinent apparaît peu probable (voir rubrique 4.5)."
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q17",
+      "question": "Le diclofénac Arrow 50 mg est-il autorisé chez un patient dont les reins fonctionnent très mal ?",
+      "medicine_id": "M003",
+      "expected_retrieval_chunk_ids": [
+        "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-008-01-05"
+      ],
+      "bm25": {
+        "hit_at_k": 0,
+        "reciprocal_rank": 0.0,
+        "first_relevant_rank": null,
+        "top_results": [
+          {
+            "rank": 1,
+            "score": 18.759252,
+            "retrieval_chunk_id": "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-009-06-04",
+            "parent_passage_id": "RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-009-06",
+            "medicine_id": "M003",
+            "standardized_dci": "diclofénac",
+            "section": "4.4. Mises en garde spéciales et précautions d'emploi",
+            "page_start": 5,
+            "page_end": 5,
+            "text": "antiagrégants plaquettaires comme l’acide acétylsalicylique (voir rubrique 4.5).\n\nEn cas d’apparition d’hémorragie ou d’ulcération survenant chez un patient recevant DICLOFENAC ARROW 50 mg, comprimé gastro-résistant, le traitement doit être arrêté."
+          },
+          {
+            "rank": 2,
+            "score": 18.208268,
+            "retrieval_chunk_id": "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-002-01-01",
+            "parent_passage_id": "RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-002-01",
+            "medicine_id": "M003",
+            "standardized_dci": "diclofénac",
+            "section": "1. DENOMINATION DU MEDICAMENT",
+            "page_start": 1,
+            "page_end": 1,
+            "text": "1. DENOMINATION DU MEDICAMENT DICLOFENAC ARROW 50 mg, comprimé gastro-résistant"
+          },
+          {
+            "rank": 3,
+            "score": 16.646919,
+            "retrieval_chunk_id": "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-009-02-02",
+            "parent_passage_id": "RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-009-02",
+            "medicine_id": "M003",
+            "standardized_dci": "diclofénac",
+            "section": "4.4. Mises en garde spéciales et précautions d'emploi",
+            "page_start": 4,
+            "page_end": 4,
+            "text": "DICLOFENAC ARROW 50 mg, comprimé gastro-résistant est contre-indiqué chez la femme enceinte à partir du début du 6ème mois de grossesse (24 semaines d'aménorrhée)."
+          }
+        ]
+      },
+      "semantic": {
+        "hit_at_k": 0,
+        "reciprocal_rank": 0.0,
+        "first_relevant_rank": null,
+        "top_results": [
+          {
+            "rank": 1,
+            "score": 0.757457,
+            "retrieval_chunk_id": "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-009-09-01",
+            "parent_passage_id": "RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-009-09",
+            "medicine_id": "M003",
+            "standardized_dci": "diclofénac",
+            "section": "4.4. Mises en garde spéciales et précautions d'emploi",
+            "page_start": 6,
+            "page_end": 6,
+            "text": "Effets hématologiques Au cours d'un traitement prolongé par DICLOFENAC ARROW 50 mg, comprimé gastro-résistant, comme avec les autres AINS, il est recommandé de contrôler la formule sanguine. Comme les autres AINS, le diclofénac peut inhiber de manière temporaire l'agrégation plaquettaire."
+          },
+          {
+            "rank": 2,
+            "score": 0.740818,
+            "retrieval_chunk_id": "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-007-01-05",
+            "parent_passage_id": "RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-007-01",
+            "medicine_id": "M003",
+            "standardized_dci": "diclofénac",
+            "section": "4.2. Posologie et mode d'administration",
+            "page_start": 2,
+            "page_end": 2,
+            "text": "La dose quotidienne maximale de 150 mg ne doit pas être dépassée."
+          },
+          {
+            "rank": 3,
+            "score": 0.733755,
+            "retrieval_chunk_id": "RET-RCP-M003-DICLOFENAC_DELBERT_75_MG_SUR3_ML_SOL-27cef1c9f9-007-01-04",
+            "parent_passage_id": "RCP-M003-DICLOFENAC_DELBERT_75_MG_SUR3_ML_SOL-27cef1c9f9-007-01",
+            "medicine_id": "M003",
+            "standardized_dci": "diclofénac",
+            "section": "4.2. Posologie et mode d'administration",
+            "page_start": 2,
+            "page_end": 2,
+            "text": "Il est conseillé d’utiliser la dose minimale efficace chez les patients fragiles ou de faible poids corporel. Insuffisance rénale Le diclofénac est contre-indiqué chez les patients insuffisants rénaux sévères (voir rubrique 4.3)."
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q18",
+      "question": "Le piroxicam 20 mg est-il contre-indiqué en cas d'insuffisance rénale sévère ?",
+      "medicine_id": "M008",
+      "expected_retrieval_chunk_ids": [
+        "RET-RCP-M008-PIROXICAM_BIOGARAN_20_MG_GELULE_RCP-5cb65d005a-008-02-02"
+      ],
+      "bm25": {
+        "hit_at_k": 1,
+        "reciprocal_rank": 0.5,
+        "first_relevant_rank": 2,
+        "top_results": [
+          {
+            "rank": 1,
+            "score": 23.382177,
+            "retrieval_chunk_id": "RET-RCP-M008-PIROXICAM_TEVA_20_MG_SUR_1_ML_SOLUTI-bcc9245cfc-008-01-06",
+            "parent_passage_id": "RCP-M008-PIROXICAM_TEVA_20_MG_SUR_1_ML_SOLUTI-bcc9245cfc-008-01",
+            "medicine_id": "M008",
+            "standardized_dci": "piroxicam",
+            "section": "4.3. Contre-indications",
+            "page_start": 3,
+            "page_end": 3,
+            "text": " insuffisance hépato-cellulaire sévère,  insuffisance cardiaque sévère,  insuffisance rénale sévère,  enfants de moins de 15 ans,  troubles de l’hémostase ou traitement anticoagulant en cours (contre-indication liée à la voie intra- musculaire)."
+          },
+          {
+            "rank": 2,
+            "score": 20.96317,
+            "retrieval_chunk_id": "RET-RCP-M008-PIROXICAM_BIOGARAN_20_MG_GELULE_RCP-5cb65d005a-008-02-02",
+            "parent_passage_id": "RCP-M008-PIROXICAM_BIOGARAN_20_MG_GELULE_RCP-5cb65d005a-008-02",
+            "medicine_id": "M008",
+            "standardized_dci": "piroxicam",
+            "section": "4.3. Contre-indications",
+            "page_start": 3,
+            "page_end": 3,
+            "text": " patients présentant un ulcère peptique évolutif, un trouble gastro-intestinal inflammatoire ou une hémorragie gastro-intestinale ;  insuffisance hépatocellulaire sévère ;  insuffisance cardiaque sévère ;  insuffisance rénale sévère ;  enfants de moins de 15 ans ;  pontage aorto-coronarien ;"
+          },
+          {
+            "rank": 3,
+            "score": 20.734584,
+            "retrieval_chunk_id": "RET-RCP-M008-PIROXICAM_BIOGARAN_20_MG_GELULE_RCP-5cb65d005a-009-02-02",
+            "parent_passage_id": "RCP-M008-PIROXICAM_BIOGARAN_20_MG_GELULE_RCP-5cb65d005a-009-02",
+            "medicine_id": "M008",
+            "standardized_dci": "piroxicam",
+            "section": "4.4. Mises en garde spéciales et précautions d'emploi",
+            "page_start": 3,
+            "page_end": 3,
+            "text": "PIROXICAM BIOGARAN 20 mg, gélule est contre-indiqué chez la femme enceint e à partir du début du 6ème mois de grossesse (24 semaines d'aménorrhée)."
+          }
+        ]
+      },
+      "semantic": {
+        "hit_at_k": 0,
+        "reciprocal_rank": 0.0,
+        "first_relevant_rank": null,
+        "top_results": [
+          {
+            "rank": 1,
+            "score": 0.834974,
+            "retrieval_chunk_id": "RET-RCP-M008-PIROXICAM_TEVA_20_MG_SUR_1_ML_SOLUTI-bcc9245cfc-017-02-03",
+            "parent_passage_id": "RCP-M008-PIROXICAM_TEVA_20_MG_SUR_1_ML_SOLUTI-bcc9245cfc-017-02",
+            "medicine_id": "M008",
+            "standardized_dci": "piroxicam",
+            "section": "5.2. Propriétés pharmacocinétiques",
+            "page_start": 20,
+            "page_end": 20,
+            "text": "Les taux sériques contrôlés après un an d’administration orale continue de 20 mg/jour de piroxicam sont équivalents à ceux de l’état d’équilibre primitivement atteint."
+          },
+          {
+            "rank": 2,
+            "score": 0.830526,
+            "retrieval_chunk_id": "RET-RCP-M008-PIROXICAM_BIOGARAN_20_MG_GELULE_RCP-5cb65d005a-017-02-03",
+            "parent_passage_id": "RCP-M008-PIROXICAM_BIOGARAN_20_MG_GELULE_RCP-5cb65d005a-017-02",
+            "medicine_id": "M008",
+            "standardized_dci": "piroxicam",
+            "section": "5.2. Propriétés pharmacocinétiques",
+            "page_start": 19,
+            "page_end": 19,
+            "text": "Les taux sériques contrôlés après un an d'administration orale continue de 20 mg/jour de piroxicam sont équivalents à ceux de l'état d'équilibre primitivement atteint."
+          },
+          {
+            "rank": 3,
+            "score": 0.802493,
+            "retrieval_chunk_id": "RET-RCP-M008-PIROXICAM_TEVA_20_MG_SUR_1_ML_SOLUTI-bcc9245cfc-010-02-03",
+            "parent_passage_id": "RCP-M008-PIROXICAM_TEVA_20_MG_SUR_1_ML_SOLUTI-bcc9245cfc-010-02",
+            "medicine_id": "M008",
+            "standardized_dci": "piroxicam",
+            "section": "4.5. Interactions avec d'autres médicaments et autres formes d'interactions",
+            "page_start": 10,
+            "page_end": 10,
+            "text": "Des études chez l’homme ont fait apparaître une réduction de la concentration plasmatique de piroxicam d’environ 80 % de la valeur habituelle lors de l’administration concomitante de piroxicam et d’acide acétylsalicylique.  Anticoagulants oraux Les AINS, y compris le piroxicam, sont susceptibles de majorer"
           }
         ]
       }
