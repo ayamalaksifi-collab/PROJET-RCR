@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "title": "Explicit graph-reasoning rules for Pharmeazor",
+  "purpose": "Choose a graph relation from the wording of a question, retrieve only evidence-backed graph facts, and produce an explainable trace.",
+  "normalization": {
+    "case_insensitive": true,
+    "accent_insensitive": true,
+    "note": "Question matching ignores capitalization and French accents, but source wording in the graph is preserved."
+  },
+  "medicine_identification": {
+    "source": "data/processed/medicines_cleaned.json",
+    "fields": [
+      "standardized_dci",
+      "search_aliases",
+      "search_aliases_normalized"
+    ],
+    "rule": "A question must identify exactly one medicine by a DCI or known alias. If none or several medicines match, the system returns an explicit uncertainty instead of choosing one."
+  },
+  "intent_rules": [
+    {
+      "intent": "contraindication",
+      "keywords": [
+        "contre-indique",
+        "contre indication",
+        "contre-indication",
+        "interdit",
+        "ne doit pas",
+        "peut il prendre",
+        "peut-elle prendre",
+        "peut on prendre"
+      ],
+      "graph_relation": "has_contraindication",
+      "object_type": "Contraindication",
+      "status": "active",
+      "explanation": "Searches source-backed contraindication relations for the identified medicine."
+    },
+    {
+      "intent": "indication",
+      "keywords": [
+        "indication",
+        "utilise pour",
+        "utilise contre",
+        "traitement de",
+        "traite",
+        "soigne",
+        "dans quel cas"
+      ],
+      "graph_relation": "has_indication",
+      "object_type": "Indication",
+      "status": "pending_graph_data",
+      "explanation": "Rule is ready, but it cannot return evidence until RCP section 4.1 indication relations are added to the graph."
+    },
+    {
+      "intent": "interaction",
+      "keywords": [
+        "interaction",
+        "interagit",
+        "associer",
+        "association",
+        "en meme temps"
+      ],
+      "graph_relation": "interacts_with",
+      "object_type": "InteractionTerm",
+      "status": "pending_graph_data",
+      "explanation": "Rule is ready, but it cannot return evidence until RCP section 4.5 interaction relations are added to the graph."
+    },
+    {
+      "intent": "adverse_effect",
+      "keywords": [
+        "effet indesirable",
+        "effets indesirables",
+        "effet secondaire",
+        "effets secondaires",
+        "provoque",
+        "risque de"
+      ],
+      "graph_relation": "has_adverse_effect",
+      "object_type": "AdverseEffect",
+      "status": "pending_graph_data",
+      "explanation": "Rule is ready, but it cannot return evidence until RCP section 4.8 adverse-effect relations are added to the graph."
+    }
+  ],
+  "context_rules": [
+    {
+      "context": "pregnancy",
+      "priority": 100,
+      "question_keywords": ["grossesse", "enceinte", "femme enceinte", "foetus", "semaines d amenorrhee", "mois de grossesse"],
+      "evidence_keywords": ["grossesse", "enceinte", "foetus", "semaines d amenorrhee", "mois de grossesse"]
+    },
+    {
+      "context": "breastfeeding",
+      "priority": 95,
+      "question_keywords": ["allaitement", "allaite", "lait maternel"],
+      "evidence_keywords": ["allaitement", "allaite", "lait maternel"]
+    },
+    {
+      "context": "children_age",
+      "priority": 90,
+      "question_keywords": ["enfant", "enfants", "adolescent", "adolescents", "nourrisson", "bebe", "pediatrique", "age", "ans"],
+      "evidence_keywords": ["enfant", "enfants", "adolescent", "adolescents", "nourrisson", "moins de", "ans", "pediatrique"]
+    },
+    {
+      "context": "renal",
+      "priority": 90,
+      "question_keywords": ["rein", "reins", "renal", "renale", "insuffisance renale", "dialyse"],
+      "evidence_keywords": ["rein", "reins", "renal", "renale", "insuffisance renale", "dialyse"]
+    },
+    {
+      "context": "hepatic",
+      "priority": 85,
+      "question_keywords": ["foie", "hepatique", "insuffisance hepatique", "hepatite"],
+      "evidence_keywords": ["foie", "hepatique", "insuffisance hepatique", "hepatite"]
+    },
+    {
+      "context": "cardiovascular",
+      "priority": 85,
+      "question_keywords": ["coeur", "cardiaque", "cardiovasculaire", "hypertension", "infarctus", "tension"],
+      "evidence_keywords": ["coeur", "cardiaque", "cardiovasculaire", "hypertension", "infarctus", "tension"]
+    },
+    {
+      "context": "gastrointestinal",
+      "priority": 80,
+      "question_keywords": ["estomac", "gastrique", "gastro intestinal", "ulcere", "digestif", "digestion"],
+      "evidence_keywords": ["estomac", "gastrique", "gastro intestinal", "ulcere", "digestif", "gastro duodenal"]
+    },
+    {
+      "context": "bleeding",
+      "priority": 80,
+      "question_keywords": ["hemorragie", "hemorragique", "saignement", "saigne", "anticoagulant"],
+      "evidence_keywords": ["hemorragie", "hemorragique", "saignement", "anticoagulant", "heparine"]
+    },
+    {
+      "context": "allergy_hypersensitivity",
+      "priority": 80,
+      "question_keywords": ["allergie", "allergique", "hypersensibilite", "anaphylactique", "anaphylaxie"],
+      "evidence_keywords": ["allergie", "allergique", "hypersensibilite", "anaphylactique", "anaphylaxie"]
+    },
+    {
+      "context": "respiratory_asthma",
+      "priority": 75,
+      "question_keywords": ["asthme", "asthmatique", "respiratoire", "bronchospasme"],
+      "evidence_keywords": ["asthme", "asthmatique", "respiratoire", "bronchospasme"]
+    },
+    {
+      "context": "neurologic_seizure",
+      "priority": 75,
+      "question_keywords": ["epilepsie", "epileptique", "convulsion", "crise convulsive", "neurologique"],
+      "evidence_keywords": ["epilepsie", "epileptique", "convulsion", "convulsive", "neurologique"]
+    },
+    {
+      "context": "pain_fever",
+      "priority": 70,
+      "question_keywords": ["douleur", "douleurs", "fievre", "febrile", "migraine", "rhumatisme"],
+      "evidence_keywords": ["douleur", "douleurs", "fievre", "febrile", "migraine", "rhumatisme"]
+    },
+    {
+      "context": "diabetes_metabolic",
+      "priority": 70,
+      "question_keywords": ["diabete", "diabetique", "glycemie", "hypoglycemie", "hyperglycemie"],
+      "evidence_keywords": ["diabete", "diabetique", "glycemie", "hypoglycemie", "hyperglycemie"]
+    },
+    {
+      "context": "anticoagulants",
+      "priority": 70,
+      "question_keywords": ["warfarine", "antivitamine k", "anticoagulant", "heparine", "inr"],
+      "evidence_keywords": ["warfarine", "antivitamine k", "anticoagulant", "anticoagulants oraux", "heparine", "inr"]
+    },
+    {
+      "context": "methotrexate",
+      "priority": 70,
+      "question_keywords": ["methotrexate"],
+      "evidence_keywords": ["methotrexate"]
+    },
+    {
+      "context": "lithium",
+      "priority": 70,
+      "question_keywords": ["lithium"],
+      "evidence_keywords": ["lithium"]
+    },
+    {
+      "context": "potassium",
+      "priority": 70,
+      "question_keywords": ["potassium", "hyperkaliemie", "diuretique epargneur de potassium"],
+      "evidence_keywords": ["potassium", "hyperkaliemie", "diuretique epargneur"]
+    },
+    {
+      "context": "nsaids",
+      "priority": 70,
+      "question_keywords": ["ains", "anti inflammatoire", "anti-inflammatoire", "nsaid"],
+      "evidence_keywords": ["ains", "anti inflammatoire", "anti-inflammatoire", "nsaid"]
+    }
+  ],
+  "decision_policy": {
+    "one_medicine_required": true,
+    "one_intent_required": true,
+    "multiple_intents": "return_ambiguous_intent",
+    "missing_relation": "return_no_graph_evidence",
+    "missing_context_match": "return_no_context_matched_evidence rather than an unrelated graph fact.",
+    "evidence_requirement": "Every returned fact must include its passage ID, source document ID, RCP section and page range.",
+    "answer_generation": "An LLM may later reformulate an answer only from the retrieved evidence packet. It must not add clinical facts, dosage advice or unsupported recommendations."
+  }
+}

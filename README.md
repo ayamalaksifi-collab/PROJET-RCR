@@ -47,7 +47,19 @@ py scripts/process_rcp_passages.py "Pharmeazor\documents\paracetamol\extracted\p
 
 # Compare keyword and semantic retrieval on the processed ibuprofen RCP
 py scripts/test_clinical_retrieval.py --label "renal_precautions" --question "Quelles précautions prendre chez les patients présentant une insuffisance rénale lors de l'utilisation de l'ibuprofène ?" --top-k 5
+
+# Preview RCP section 4.1 indications and section 4.5 interaction candidates (read-only)
+py scripts/extract_graph_indications_interactions.py
+
+# After reviewing the preview, add candidates and evidence links to the graph
+py scripts/extract_graph_indications_interactions.py --apply
 ```
 
 The first semantic-retrieval run downloads the multilingual embedding model.
 Subsequent runs use the local cache.
+
+The graph extraction preview does not modify files. `--apply` updates
+`data/knowledge_graph/nodes.jsonl`, `edges.jsonl`, `review_queue.jsonl`, and
+`graph_metadata.json`. Clinical candidates remain unverified and retain their
+RCP passage, document, and page evidence; review ambiguous passages before
+treating candidates as validated facts.

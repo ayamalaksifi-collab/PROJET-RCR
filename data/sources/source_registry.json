@@ -1,8 +1,9 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "created_at_utc": "2026-11-13T19:23:10.376641+00:00",
-  "last_reviewed": "2026-11-26",
+  "last_reviewed": "2026-12-03",
   "policy": "No automated collection is allowed unless the source registry explicitly records permitted access after terms-of-use and robots review.",
+  "documents_registry": "data/sources/registre_documents.csv",
   "sources": [
     {
       "source_id": "SRC001",
@@ -13,18 +14,8 @@
       "access_method": "manual_file",
       "automation_status": "not_applicable",
       "collection_status": "available",
-      "applicable_data": [
-        "présence dans la nomenclature",
-        "nom commercial",
-        "DCI",
-        "forme",
-        "dosage",
-        "voie",
-        "code d’enregistrement"
-      ],
-      "limitations": [
-        "Ne contient pas à elle seule les indications, contre-indications, posologies ou effets indésirables."
-      ],
+      "applicable_data": ["présence dans la nomenclature", "nom commercial", "DCI", "forme", "dosage", "voie", "code d’enregistrement"],
+      "limitations": ["Ne contient pas à elle seule les indications, contre-indications, posologies ou effets indésirables."],
       "document_count": 1,
       "files": [
         {
@@ -32,71 +23,127 @@
           "version": "Août 2026",
           "md5": "6f81d890ed335bc790e116fb5151dcb8",
           "size_bytes": 1252820,
-          "copies_found_in": [
-            "Pharmeazor/documents/diclofenac/",
-            "Pharmeazor/documents/Ibuprofène/",
-            "Pharmeazor/documents/paracetamol/"
-          ],
           "derived_dataset": "data/processed/nomenclature_working.json"
         }
       ],
-      "issues": [
-        "Le classeur est copié 3 fois dans Pharmeazor/documents/<médicament>/ ; l'original devrait être uniquement dans data/raw/ (actuellement vide, .gitkeep seul)."
-      ]
+      "issues": ["L'original doit rester uniquement dans data/raw/ (actuellement .gitkeep seul)."]
     },
     {
-      "source_id": "SRC002",
-      "name": "ANPP RCP",
+      "source_id": "SRC_ANPP",
+      "name": "ANPP RCP (Algérie)",
       "authority_rank": 1,
       "country": "Algérie",
       "url": "https://rcp.anpp.dz/",
       "access_method": "manual_search_then_download",
       "automation_status": "blocked_pending_terms_and_robots_review",
       "collection_status": "partially_collected",
-      "applicable_data": [
-        "RCP",
-        "indications",
-        "contre-indications",
-        "posologie",
-        "effets indésirables"
-      ],
+      "applicable_data": ["RCP", "indications", "contre-indications", "posologie", "effets indésirables"],
       "limitations": [
         "Source prioritaire lorsqu’un RCP algérien est disponible.",
         "Ne pas automatiser la collecte avant une vérification documentée des conditions d’utilisation et de robots.txt."
       ],
-      "document_count": 2,
-      "collection_note": "Collecte manuelle. Origine ANPP à confirmer pour chaque fichier (URL de la fiche non enregistrée).",
+      "document_count": 1,
+      "medicine_count": 1,
+      "collection_note": "Collecte manuelle ; URL de la fiche non enregistrée.",
       "files": [
         {
-          "file_name": "2702.pdf",
-          "medicine_id": "M003",
-          "medicine": "diclofénac",
+          "doc_id": "D046",
+          "file_name": "FLOVENAC  Diclofénac sodique 50mg.pdf",
+          "medicine": "diclofenac",
           "document_type": "RCP",
-          "product": "FLOVENAC (diclofénac sodique 50 mg)",
-          "document_date": "2016-04-11",
-          "pages": 13,
-          "path": "Pharmeazor/documents/diclofenac/2702.pdf",
-          "md5": "f1c99975855f93efed69550b52b06624",
-          "text_layer": true,
-          "origin_confirmed": false
-        },
-        {
-          "file_name": "2631.pdf",
-          "medicine_id": "M001",
-          "medicine": "paracétamol",
-          "document_type": "RCP/notice",
-          "product": "DOLYC 500 mg / 1 g (paracétamol)",
-          "pages": 2,
-          "path": "Pharmeazor/documents/paracetamol/2631.pdf",
-          "md5": "493f8ae12b09003a7cf7d3c9f225e4ba",
-          "text_layer": "OCR de mauvaise qualité (texte déformé)",
+          "path": "Pharmeazor/documents/diclofenac/raw/FLOVENAC  Diclofénac sodique 50mg.pdf",
           "origin_confirmed": false
         }
       ],
+      "issues": ["Un seul RCP ANPP collecté (diclofénac)."]
+    },
+    {
+      "source_id": "SRC_BDPM",
+      "name": "Base de données publique des médicaments (BDPM)",
+      "authority_rank": 3,
+      "country": "France",
+      "url": "https://base-donnees-publique.medicaments.gouv.fr/",
+      "access_method": "manual_search_then_download",
+      "automation_status": "manual_only_no_automated_collection",
+      "collection_status": "collected",
+      "applicable_data": ["RCP", "notices patient", "fiches info"],
+      "limitations": [
+        "Source institutionnelle étrangère : complément, jamais substitut d’une source algérienne.",
+        "URL de chaque document non enregistrée."
+      ],
+      "document_count": 77,
+      "medicine_count": 38,
+      "collection_period": ["2026-11-20", "2026-11-25"],
+      "collection_note": "Collecte manuelle. Détail dans data/sources/registre_documents.csv (source_id = SRC_BDPM).",
       "issues": [
-        "2631.pdf : texte extrait déformé, vérifier/ré-OCR avant traitement.",
-        "Aucun RCP ANPP pour l'ibuprofène (M002) ; seule une fiche française est disponible (SRC005)."
+        "29 PDF sans couche texte (scannés) : OCR à décider avant traitement.",
+        "Documents à vérifier (a_verifier = oui)."
       ]
+    },
+    {
+      "source_id": "SRC_DAILYMED",
+      "name": "DailyMed – National Library of Medicine (NIH/NLM)",
+      "authority_rank": 3,
+      "country": "États-Unis",
+      "url": "https://dailymed.nlm.nih.gov/",
+      "access_method": "manual_search_then_download",
+      "automation_status": "manual_only_no_automated_collection",
+      "collection_status": "collected",
+      "applicable_data": ["prescribing information (US)"],
+      "limitations": [
+        "Source étrangère en anglais : complément, jamais substitut d’une source algérienne.",
+        "URL de chaque document non enregistrée."
+      ],
+      "document_count": 29,
+      "medicine_count": 29,
+      "collection_period": ["2026-11-20", "2026-11-25"],
+      "collection_note": "Collecte manuelle. Détail dans data/sources/registre_documents.csv (source_id = SRC_DAILYMED)."
+    },
+    {
+      "source_id": "SRC_SG",
+      "name": "National Drug Formulary Singapore",
+      "authority_rank": 4,
+      "country": "Singapour",
+      "url": null,
+      "access_method": "manual_download",
+      "automation_status": "manual_only_no_automated_collection",
+      "collection_status": "collected",
+      "applicable_data": ["notice patient (leaflet)"],
+      "limitations": ["Statut officiel à vérifier.", "URL non enregistrée."],
+      "document_count": 1,
+      "medicine_count": 1,
+      "files": [
+        {
+          "doc_id": "D065",
+          "file_name": "HARUFEN PLASTER 30MG [SIN16447P] _ National Drug Formulary singapore-leaflet.pdf",
+          "medicine": "ketoprofene",
+          "document_type": "Notice patient (leaflet)"
+        }
+      ],
+      "issues": ["Origine à confirmer."]
+    },
+    {
+      "source_id": "SRC_AUTRE",
+      "name": "Source à identifier",
+      "authority_rank": 5,
+      "country": "inconnu",
+      "url": null,
+      "access_method": "manual_download",
+      "automation_status": "manual_only_no_automated_collection",
+      "collection_status": "collected",
+      "applicable_data": ["notice patient (leaflet)"],
+      "limitations": ["Origine inconnue : ne pas citer comme source officielle avant identification."],
+      "document_count": 1,
+      "medicine_count": 1,
+      "files": [
+        {
+          "doc_id": "D089",
+          "file_name": "Nefopam Hydrochloride 30 mg Film-coated Tablets leaflet.pdf",
+          "medicine": "Néfopam",
+          "document_type": "Notice patient (leaflet)"
+        }
+      ],
+      "issues": ["Identifier la source de cette notice."]
     },
     {
       "source_id": "SRC003",
@@ -108,11 +155,7 @@
       "automation_status": "permitted_by_robots_txt",
       "robots_txt": "https://ansm.sante.fr/robots.txt",
       "collection_status": "collected",
-      "applicable_data": [
-        "interactions",
-        "niveau de gravité",
-        "passages de référence"
-      ],
+      "applicable_data": ["interactions", "niveau de gravité", "passages de référence"],
       "limitations": [
         "Source institutionnelle étrangère : complément, jamais substitut d’une source algérienne.",
         "Le RCP de la spécialité reste nécessaire pour l’information exhaustive."
@@ -125,17 +168,10 @@
           "document_date": "2023-09",
           "pages": 263,
           "md5": "24c5ed1baae8a2fe4164406563b365b1",
-          "size_bytes": 2848327,
-          "copies_found_in": [
-            "Pharmeazor/documents/diclofenac/",
-            "Pharmeazor/documents/Ibuprofène/",
-            "Pharmeazor/documents/paracetamol/"
-          ]
+          "size_bytes": 2848327
         }
       ],
-      "issues": [
-        "Le même PDF est dupliqué dans 3 dossiers ; un seul exemplaire central suffit."
-      ]
+      "issues": ["Extraction des passages (ansm_interaction_passages.json) non démarrée."]
     },
     {
       "source_id": "SRC004",
@@ -146,13 +182,8 @@
       "access_method": "manual_search",
       "automation_status": "manual_search_recommended",
       "collection_status": "used_for_atc_validation",
-      "applicable_data": [
-        "code ATC",
-        "nom de substance ATC"
-      ],
-      "limitations": [
-        "Référence de classification ; ne fournit pas les informations cliniques de produit nécessaires au RAG."
-      ],
+      "applicable_data": ["code ATC", "nom de substance ATC"],
+      "limitations": ["Référence de classification ; ne fournit pas les informations cliniques de produit nécessaires au RAG."],
       "document_count": 0
     },
     {
@@ -165,11 +196,7 @@
       "automation_status": "not_applicable",
       "collection_status": "collected",
       "document_count": 1,
-      "applicable_data": [
-        "conseils d'automédication",
-        "précautions",
-        "effets indésirables (résumé)"
-      ],
+      "applicable_data": ["conseils d'automédication", "précautions", "effets indésirables (résumé)"],
       "limitations": [
         "Document de vulgarisation de 2008, pas un RCP ; ne remplace pas un RCP.",
         "Source étrangère : complément, jamais substitut d'une source algérienne.",
@@ -178,29 +205,29 @@
       "files": [
         {
           "file_name": "38aaf48cd61b766d745aae36c3c75f89.pdf",
-          "medicine_id": "M002",
           "medicine": "ibuprofène",
           "document_type": "fiche automédication",
           "document_date": "2008-06",
           "pages": 2,
-          "path": "Pharmeazor/documents/Ibuprofène/38aaf48cd61b766d745aae36c3c75f89.pdf",
-          "md5": "fb6ba687be2292de39e64f4cd17ab6e6",
-          "text_layer": true
+          "md5": "fb6ba687be2292de39e64f4cd17ab6e6"
         }
-      ]
+      ],
+      "issues": ["Fichier absent du dossier actuel : vérifier qu'il est toujours utilisé."]
     }
   ],
-  "updated_at_utc": "2026-11-26",
-  "update_note": "Mise à jour d'après le contenu réel du dossier Pharmeazor/documents (3 médicaments sur 40 couverts).",
+  "updated_at_utc": "2026-12-03",
+  "update_note": "Mise à jour d'après registre_sources.csv et registre_documents.csv (40 médicaments couverts).",
   "coverage_summary": {
     "medicines_in_scope": 40,
-    "medicines_with_local_documents": 3,
-    "medicines_with_documents": [
-      "M001 paracétamol",
-      "M002 ibuprofène",
-      "M003 diclofénac"
-    ],
-    "clinical_documents_collected": 3,
-    "shared_reference_documents": 2
+    "medicines_with_local_documents": 40,
+    "documents_total": 109,
+    "documents_by_source": {
+      "SRC_BDPM": 77,
+      "SRC_DAILYMED": 29,
+      "SRC_ANPP": 1,
+      "SRC_SG": 1,
+      "SRC_AUTRE": 1
+    },
+    "scanned_documents_without_text_layer": 29
   }
 }

@@ -1,0 +1,625 @@
+{
+  "generated_at_utc": "2026-12-04T08:39:35.559459+00:00",
+  "rules_file": "data/reasoning/rules.json",
+  "test_file": "data\\reasoning\\reasoning_test_questions.json",
+  "results": [
+    {
+      "test_id": "R01",
+      "question": "L'ibuprofène est-il contre-indiqué pendant la grossesse ?",
+      "expected_intent": "contraindication",
+      "expected_medicine_id": "M002",
+      "purpose": "Successful evidence-backed contraindication route.",
+      "outcome": {
+        "status": "evidence_found",
+        "message": "Evidence-backed graph relations found. Any future LLM response must use only this evidence packet.",
+        "medicine": {
+          "medicine_id": "M002",
+          "standardized_dci": "ibuprofène",
+          "matched_alias": "ibuprofène"
+        },
+        "intent": "contraindication",
+        "selected_relation": "has_contraindication",
+        "selected_context": "pregnancy",
+        "trace": [
+          {
+            "step": 1,
+            "action": "receive_question",
+            "question": "L'ibuprofène est-il contre-indiqué pendant la grossesse ?"
+          },
+          {
+            "step": 2,
+            "action": "identify_medicine",
+            "matches": [
+              {
+                "medicine_id": "M002",
+                "standardized_dci": "ibuprofène",
+                "matched_alias": "ibuprofène"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "action": "identify_intent",
+            "matches": [
+              {
+                "intent": "contraindication",
+                "matched_keywords": [
+                  "contre-indique"
+                ],
+                "status": "active"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "action": "identify_context",
+            "matches": [
+              {
+                "context": "pregnancy",
+                "matched_keywords": [
+                  "grossesse"
+                ],
+                "priority": 100
+              }
+            ],
+            "selected_context": "pregnancy"
+          },
+          {
+            "step": 5,
+            "action": "query_graph_relation",
+            "medicine_id": "M002",
+            "relation": "has_contraindication",
+            "matching_edge_count": 11
+          },
+          {
+            "step": 6,
+            "action": "filter_and_return_evidence",
+            "evidence_relation_count": 1
+          }
+        ],
+        "evidence": [
+          {
+            "relation": {
+              "subject_id": "med:M002",
+              "predicate": "has_contraindication",
+              "object_id": "contraindication:grossesse_a_partir_du_debut_du_6eme_mois_au_dela_de_24_semaines_d_amenorrhee_voi_3e46d703554e",
+              "object_label": "Grossesse, à partir du début du 6ème mois (au-delà de 24 semaines d’aménorrhée) (voir rubrique 4.6)",
+              "verification_status": "extracted_not_manually_verified"
+            },
+            "match": {
+              "shared_question_terms": [
+                "grossesse"
+              ],
+              "shared_term_count": 1,
+              "context": "pregnancy",
+              "context_evidence_keywords_matched": [
+                "grossesse"
+              ]
+            },
+            "evidence": [
+              {
+                "evidence_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01",
+                "page_end": 3,
+                "page_start": 3,
+                "section": "4.3. Contre-indications",
+                "source_document_id": "IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5",
+                "source_pdf": "Pharmeazor/documents/Ibuprofène/raw/IBUPROFENE ALMUS 400 mg, comprimé pelliculé RCP .pdf",
+                "supporting_passage_text": "4.3. Contre-indications\nCe médicament est contre-indiqué dans les situations suivantes :\n hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,\n grossesse, à partir du début du 6ème mois (au-delà de 24 semaines d’aménorrhée) (voir rubrique 4.6),\n antécédents d'asthme déclenchés par la prise d'ibuprofène ou de substances d'activité proche telles\nque : autres AINS, acide acétylsalicylique,\n antécédents d'hémorragie ou de perforation digestive au cours d'un précédent traitement par AINS,\n hémorragie gastro-intestinale, hémorragie cérébro-vasculaire ou autre hémorragie en évolution,\n ulcère peptique évolutif, antécédents d'ulcère peptique, hémorragie digestive ou antécédents\nd'hémorragie digestive récurrente (2 épisodes distincts, ou plus, d'hémorragie ou d'ulcération\nobjectivés),\n insuffisance hépatique sévère,\n insuffisance rénale sévère,\n insuffisance cardiaque sévère (Classe IV NYHA),\n lupus érythémateux disséminé,\n mifamurtide : aux doses élevées d’AINS, risque de moindre efficacité du mifamurtide (voir rubrique 4.5).",
+                "supporting_passage_excerpt": "4.3. Contre-indications Ce médicament est contre-indiqué dans les situations suivantes :  hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,  grossesse, à partir du début du 6ème mois (au-delà de 24 semaines d’aménorrhée) (voir rubrique 4.6),  antécédents d'asthme déclenchés par la prise d'ibuprofène ou de substances d'activité proche telles que : autres AINS, acide acétylsalicylique,  antécédents d'hémorragie ou de perforation digestive au cours d'un précédent traitement par AINS,  hémorragie gastro-intestinale, hémorragie cérébro-vasculaire ou autre hémorragie en évolution,  ulcère peptique évolutif, antécédents d'ulcère peptique, hémorragie…"
+              }
+            ]
+          }
+        ],
+        "evidence_summary": {
+          "graph_relations_found": 1,
+          "distinct_source_passages_found": 1,
+          "distinct_source_documents_found": 1
+        }
+      }
+    },
+    {
+      "test_id": "R02",
+      "question": "Le tramadol est-il contre-indiqué avec certains médicaments ?",
+      "expected_intent": "contraindication",
+      "expected_medicine_id": "M010",
+      "purpose": "Successful route where the graph is searched for a second medicine.",
+      "outcome": {
+        "status": "evidence_found",
+        "message": "Evidence-backed graph relations found. Any future LLM response must use only this evidence packet.",
+        "medicine": {
+          "medicine_id": "M010",
+          "standardized_dci": "tramadol",
+          "matched_alias": "tramadol"
+        },
+        "intent": "contraindication",
+        "selected_relation": "has_contraindication",
+        "selected_context": null,
+        "trace": [
+          {
+            "step": 1,
+            "action": "receive_question",
+            "question": "Le tramadol est-il contre-indiqué avec certains médicaments ?"
+          },
+          {
+            "step": 2,
+            "action": "identify_medicine",
+            "matches": [
+              {
+                "medicine_id": "M010",
+                "standardized_dci": "tramadol",
+                "matched_alias": "tramadol"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "action": "identify_intent",
+            "matches": [
+              {
+                "intent": "contraindication",
+                "matched_keywords": [
+                  "contre-indique"
+                ],
+                "status": "active"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "action": "identify_context",
+            "matches": [],
+            "selected_context": null
+          },
+          {
+            "step": 5,
+            "action": "query_graph_relation",
+            "medicine_id": "M010",
+            "relation": "has_contraindication",
+            "matching_edge_count": 5
+          },
+          {
+            "step": 6,
+            "action": "filter_and_return_evidence",
+            "evidence_relation_count": 5
+          }
+        ],
+        "evidence": [
+          {
+            "relation": {
+              "subject_id": "med:M010",
+              "predicate": "has_contraindication",
+              "object_id": "contraindication:en_cas_d_intoxications_aigues_par_l_alcool_les_hypnotiques_les_analgesiques_les__c07027a69e3b",
+              "object_label": "en cas d’intoxications aiguës par l’alcool, les hypnotiques, les analgésiques, les opioïdes ou d’autres médicaments psychotropes",
+              "verification_status": "extracted_not_manually_verified"
+            },
+            "match": {
+              "shared_question_terms": [
+                "medicaments"
+              ],
+              "shared_term_count": 1,
+              "context": null,
+              "context_evidence_keywords_matched": []
+            },
+            "evidence": [
+              {
+                "evidence_passage_id": "RCP-M010-TRAMADOL_ALMUS_50_MG_GELULE_RCP-b646450b65-008-01",
+                "page_end": 3,
+                "page_start": 3,
+                "section": "4.3. Contre-indications",
+                "source_document_id": "TRAMADOL_ALMUS_50_MG_GELULE_RCP-b646450b65",
+                "source_pdf": "Pharmeazor/documents/Tramadol/raw/TRAMADOL ALMUS 50 mg, gélule RCP.pdf",
+                "supporting_passage_text": "4.3. Contre-indications\nTRAMADOL ALMUS est contre-indiqué :\n en cas d’hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,\n en cas d’intoxications aiguës par l’alcool, les hypnotiques, les analgésiques, les opioïdes ou d’autres\nmédicaments psychotropes,\n chez les patients qui sont traités simultanément ou qui ont été traités dans les 14 jours précédents par\nles inhibiteurs de la monoamine oxydase (MAO) (voir rubrique 4.5),\n en cas d’épilepsie non contrôlée par un traitement,\n dans le traitement de sevrage des toxicomanes.",
+                "supporting_passage_excerpt": "4.3. Contre-indications TRAMADOL ALMUS est contre-indiqué :  en cas d’hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,  en cas d’intoxications aiguës par l’alcool, les hypnotiques, les analgésiques, les opioïdes ou d’autres médicaments psychotropes,  chez les patients qui sont traités simultanément ou qui ont été traités dans les 14 jours précédents par les inhibiteurs de la monoamine oxydase (MAO) (voir rubrique 4.5),  en cas d’épilepsie non contrôlée par un traitement,  dans le traitement de sevrage des toxicomanes."
+              }
+            ]
+          },
+          {
+            "relation": {
+              "subject_id": "med:M010",
+              "predicate": "has_contraindication",
+              "object_id": "contraindication:chez_les_patients_qui_sont_traites_simultanement_ou_qui_ont_ete_traites_dans_les_f1a517933c23",
+              "object_label": "chez les patients qui sont traités simultanément ou qui ont été traités dans les 14 jours précédents par les inhibiteurs de la monoamine oxydase (MAO) (voir rubrique 4.5)",
+              "verification_status": "extracted_not_manually_verified"
+            },
+            "match": {
+              "shared_question_terms": [],
+              "shared_term_count": 0,
+              "context": null,
+              "context_evidence_keywords_matched": []
+            },
+            "evidence": [
+              {
+                "evidence_passage_id": "RCP-M010-TRAMADOL_ALMUS_50_MG_GELULE_RCP-b646450b65-008-01",
+                "page_end": 3,
+                "page_start": 3,
+                "section": "4.3. Contre-indications",
+                "source_document_id": "TRAMADOL_ALMUS_50_MG_GELULE_RCP-b646450b65",
+                "source_pdf": "Pharmeazor/documents/Tramadol/raw/TRAMADOL ALMUS 50 mg, gélule RCP.pdf",
+                "supporting_passage_text": "4.3. Contre-indications\nTRAMADOL ALMUS est contre-indiqué :\n en cas d’hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,\n en cas d’intoxications aiguës par l’alcool, les hypnotiques, les analgésiques, les opioïdes ou d’autres\nmédicaments psychotropes,\n chez les patients qui sont traités simultanément ou qui ont été traités dans les 14 jours précédents par\nles inhibiteurs de la monoamine oxydase (MAO) (voir rubrique 4.5),\n en cas d’épilepsie non contrôlée par un traitement,\n dans le traitement de sevrage des toxicomanes.",
+                "supporting_passage_excerpt": "4.3. Contre-indications TRAMADOL ALMUS est contre-indiqué :  en cas d’hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,  en cas d’intoxications aiguës par l’alcool, les hypnotiques, les analgésiques, les opioïdes ou d’autres médicaments psychotropes,  chez les patients qui sont traités simultanément ou qui ont été traités dans les 14 jours précédents par les inhibiteurs de la monoamine oxydase (MAO) (voir rubrique 4.5),  en cas d’épilepsie non contrôlée par un traitement,  dans le traitement de sevrage des toxicomanes."
+              }
+            ]
+          },
+          {
+            "relation": {
+              "subject_id": "med:M010",
+              "predicate": "has_contraindication",
+              "object_id": "contraindication:dans_le_traitement_de_sevrage_des_toxicomanes_a53dd2f492cb",
+              "object_label": "dans le traitement de sevrage des toxicomanes",
+              "verification_status": "extracted_not_manually_verified"
+            },
+            "match": {
+              "shared_question_terms": [],
+              "shared_term_count": 0,
+              "context": null,
+              "context_evidence_keywords_matched": []
+            },
+            "evidence": [
+              {
+                "evidence_passage_id": "RCP-M010-TRAMADOL_ALMUS_50_MG_GELULE_RCP-b646450b65-008-01",
+                "page_end": 3,
+                "page_start": 3,
+                "section": "4.3. Contre-indications",
+                "source_document_id": "TRAMADOL_ALMUS_50_MG_GELULE_RCP-b646450b65",
+                "source_pdf": "Pharmeazor/documents/Tramadol/raw/TRAMADOL ALMUS 50 mg, gélule RCP.pdf",
+                "supporting_passage_text": "4.3. Contre-indications\nTRAMADOL ALMUS est contre-indiqué :\n en cas d’hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,\n en cas d’intoxications aiguës par l’alcool, les hypnotiques, les analgésiques, les opioïdes ou d’autres\nmédicaments psychotropes,\n chez les patients qui sont traités simultanément ou qui ont été traités dans les 14 jours précédents par\nles inhibiteurs de la monoamine oxydase (MAO) (voir rubrique 4.5),\n en cas d’épilepsie non contrôlée par un traitement,\n dans le traitement de sevrage des toxicomanes.",
+                "supporting_passage_excerpt": "4.3. Contre-indications TRAMADOL ALMUS est contre-indiqué :  en cas d’hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,  en cas d’intoxications aiguës par l’alcool, les hypnotiques, les analgésiques, les opioïdes ou d’autres médicaments psychotropes,  chez les patients qui sont traités simultanément ou qui ont été traités dans les 14 jours précédents par les inhibiteurs de la monoamine oxydase (MAO) (voir rubrique 4.5),  en cas d’épilepsie non contrôlée par un traitement,  dans le traitement de sevrage des toxicomanes."
+              }
+            ]
+          },
+          {
+            "relation": {
+              "subject_id": "med:M010",
+              "predicate": "has_contraindication",
+              "object_id": "contraindication:en_cas_d_hypersensibilite_a_la_substance_active_ou_a_l_un_des_excipients_mention_ae1e8a590b14",
+              "object_label": "en cas d’hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1",
+              "verification_status": "extracted_not_manually_verified"
+            },
+            "match": {
+              "shared_question_terms": [],
+              "shared_term_count": 0,
+              "context": null,
+              "context_evidence_keywords_matched": []
+            },
+            "evidence": [
+              {
+                "evidence_passage_id": "RCP-M010-TRAMADOL_ALMUS_50_MG_GELULE_RCP-b646450b65-008-01",
+                "page_end": 3,
+                "page_start": 3,
+                "section": "4.3. Contre-indications",
+                "source_document_id": "TRAMADOL_ALMUS_50_MG_GELULE_RCP-b646450b65",
+                "source_pdf": "Pharmeazor/documents/Tramadol/raw/TRAMADOL ALMUS 50 mg, gélule RCP.pdf",
+                "supporting_passage_text": "4.3. Contre-indications\nTRAMADOL ALMUS est contre-indiqué :\n en cas d’hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,\n en cas d’intoxications aiguës par l’alcool, les hypnotiques, les analgésiques, les opioïdes ou d’autres\nmédicaments psychotropes,\n chez les patients qui sont traités simultanément ou qui ont été traités dans les 14 jours précédents par\nles inhibiteurs de la monoamine oxydase (MAO) (voir rubrique 4.5),\n en cas d’épilepsie non contrôlée par un traitement,\n dans le traitement de sevrage des toxicomanes.",
+                "supporting_passage_excerpt": "4.3. Contre-indications TRAMADOL ALMUS est contre-indiqué :  en cas d’hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,  en cas d’intoxications aiguës par l’alcool, les hypnotiques, les analgésiques, les opioïdes ou d’autres médicaments psychotropes,  chez les patients qui sont traités simultanément ou qui ont été traités dans les 14 jours précédents par les inhibiteurs de la monoamine oxydase (MAO) (voir rubrique 4.5),  en cas d’épilepsie non contrôlée par un traitement,  dans le traitement de sevrage des toxicomanes."
+              }
+            ]
+          },
+          {
+            "relation": {
+              "subject_id": "med:M010",
+              "predicate": "has_contraindication",
+              "object_id": "contraindication:en_cas_d_epilepsie_non_controlee_par_un_traitement_bcb0d796219a",
+              "object_label": "en cas d’épilepsie non contrôlée par un traitement",
+              "verification_status": "extracted_not_manually_verified"
+            },
+            "match": {
+              "shared_question_terms": [],
+              "shared_term_count": 0,
+              "context": null,
+              "context_evidence_keywords_matched": []
+            },
+            "evidence": [
+              {
+                "evidence_passage_id": "RCP-M010-TRAMADOL_ALMUS_50_MG_GELULE_RCP-b646450b65-008-01",
+                "page_end": 3,
+                "page_start": 3,
+                "section": "4.3. Contre-indications",
+                "source_document_id": "TRAMADOL_ALMUS_50_MG_GELULE_RCP-b646450b65",
+                "source_pdf": "Pharmeazor/documents/Tramadol/raw/TRAMADOL ALMUS 50 mg, gélule RCP.pdf",
+                "supporting_passage_text": "4.3. Contre-indications\nTRAMADOL ALMUS est contre-indiqué :\n en cas d’hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,\n en cas d’intoxications aiguës par l’alcool, les hypnotiques, les analgésiques, les opioïdes ou d’autres\nmédicaments psychotropes,\n chez les patients qui sont traités simultanément ou qui ont été traités dans les 14 jours précédents par\nles inhibiteurs de la monoamine oxydase (MAO) (voir rubrique 4.5),\n en cas d’épilepsie non contrôlée par un traitement,\n dans le traitement de sevrage des toxicomanes.",
+                "supporting_passage_excerpt": "4.3. Contre-indications TRAMADOL ALMUS est contre-indiqué :  en cas d’hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,  en cas d’intoxications aiguës par l’alcool, les hypnotiques, les analgésiques, les opioïdes ou d’autres médicaments psychotropes,  chez les patients qui sont traités simultanément ou qui ont été traités dans les 14 jours précédents par les inhibiteurs de la monoamine oxydase (MAO) (voir rubrique 4.5),  en cas d’épilepsie non contrôlée par un traitement,  dans le traitement de sevrage des toxicomanes."
+              }
+            ]
+          }
+        ],
+        "evidence_summary": {
+          "graph_relations_found": 5,
+          "distinct_source_passages_found": 1,
+          "distinct_source_documents_found": 1
+        }
+      }
+    },
+    {
+      "test_id": "R03",
+      "question": "Dans quel cas utilise-t-on l'ibuprofène ?",
+      "expected_intent": "indication",
+      "expected_medicine_id": "M002",
+      "purpose": "Safe no-evidence result until indication edges exist.",
+      "outcome": {
+        "status": "evidence_found",
+        "message": "Evidence-backed graph relations found. Any future LLM response must use only this evidence packet.",
+        "medicine": {
+          "medicine_id": "M002",
+          "standardized_dci": "ibuprofène",
+          "matched_alias": "ibuprofène"
+        },
+        "intent": "indication",
+        "selected_relation": "has_indication",
+        "selected_context": null,
+        "trace": [
+          {
+            "step": 1,
+            "action": "receive_question",
+            "question": "Dans quel cas utilise-t-on l'ibuprofène ?"
+          },
+          {
+            "step": 2,
+            "action": "identify_medicine",
+            "matches": [
+              {
+                "medicine_id": "M002",
+                "standardized_dci": "ibuprofène",
+                "matched_alias": "ibuprofène"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "action": "identify_intent",
+            "matches": [
+              {
+                "intent": "indication",
+                "matched_keywords": [
+                  "dans quel cas"
+                ],
+                "status": "pending_graph_data"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "action": "identify_context",
+            "matches": [],
+            "selected_context": null
+          },
+          {
+            "step": 5,
+            "action": "query_graph_relation",
+            "medicine_id": "M002",
+            "relation": "has_indication",
+            "matching_edge_count": 3
+          },
+          {
+            "step": 6,
+            "action": "filter_and_return_evidence",
+            "evidence_relation_count": 3
+          }
+        ],
+        "evidence": [
+          {
+            "relation": {
+              "subject_id": "med:M002",
+              "predicate": "has_indication",
+              "object_id": "indication:dysmenorrhees_apres_recherche_etiologique_18bcd3896432",
+              "object_label": "Dysménorrhées après recherche étiologique",
+              "verification_status": "extracted_not_manually_verified"
+            },
+            "match": {
+              "shared_question_terms": [],
+              "shared_term_count": 0,
+              "context": null,
+              "context_evidence_keywords_matched": []
+            },
+            "evidence": [
+              {
+                "evidence_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-006-01",
+                "page_end": 1,
+                "page_start": 1,
+                "section": "4.1. Indications thérapeutiques",
+                "source_document_id": "IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5",
+                "source_pdf": "Pharmeazor/documents/Ibuprofène/raw/IBUPROFENE ALMUS 400 mg, comprimé pelliculé RCP .pdf",
+                "supporting_passage_text": "4.1. Indications thérapeutiques\n Traitement symptomatique des affections douloureuses d'intensité légère à modérée et/ou des états\nfébriles.\n Dysménorrhées après recherche étiologique.\n Traitement de la crise de migraine légère à modérée, avec ou sans aura.\n Traitement des douleurs modérées dans l'arthrose (hanche, genou).",
+                "supporting_passage_excerpt": "4.1. Indications thérapeutiques  Traitement symptomatique des affections douloureuses d'intensité légère à modérée et/ou des états fébriles.  Dysménorrhées après recherche étiologique.  Traitement de la crise de migraine légère à modérée, avec ou sans aura.  Traitement des douleurs modérées dans l'arthrose (hanche, genou)."
+              }
+            ]
+          },
+          {
+            "relation": {
+              "subject_id": "med:M002",
+              "predicate": "has_indication",
+              "object_id": "indication:traitement_de_la_crise_de_migraine_legere_a_moderee_avec_ou_sans_aura_340f5d0fe587",
+              "object_label": "Traitement de la crise de migraine légère à modérée, avec ou sans aura",
+              "verification_status": "extracted_not_manually_verified"
+            },
+            "match": {
+              "shared_question_terms": [],
+              "shared_term_count": 0,
+              "context": null,
+              "context_evidence_keywords_matched": []
+            },
+            "evidence": [
+              {
+                "evidence_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-006-01",
+                "page_end": 1,
+                "page_start": 1,
+                "section": "4.1. Indications thérapeutiques",
+                "source_document_id": "IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5",
+                "source_pdf": "Pharmeazor/documents/Ibuprofène/raw/IBUPROFENE ALMUS 400 mg, comprimé pelliculé RCP .pdf",
+                "supporting_passage_text": "4.1. Indications thérapeutiques\n Traitement symptomatique des affections douloureuses d'intensité légère à modérée et/ou des états\nfébriles.\n Dysménorrhées après recherche étiologique.\n Traitement de la crise de migraine légère à modérée, avec ou sans aura.\n Traitement des douleurs modérées dans l'arthrose (hanche, genou).",
+                "supporting_passage_excerpt": "4.1. Indications thérapeutiques  Traitement symptomatique des affections douloureuses d'intensité légère à modérée et/ou des états fébriles.  Dysménorrhées après recherche étiologique.  Traitement de la crise de migraine légère à modérée, avec ou sans aura.  Traitement des douleurs modérées dans l'arthrose (hanche, genou)."
+              }
+            ]
+          },
+          {
+            "relation": {
+              "subject_id": "med:M002",
+              "predicate": "has_indication",
+              "object_id": "indication:traitement_des_douleurs_moderees_dans_l_arthrose_hanche_genou_7324efdfebdf",
+              "object_label": "Traitement des douleurs modérées dans l'arthrose (hanche, genou)",
+              "verification_status": "extracted_not_manually_verified"
+            },
+            "match": {
+              "shared_question_terms": [],
+              "shared_term_count": 0,
+              "context": null,
+              "context_evidence_keywords_matched": []
+            },
+            "evidence": [
+              {
+                "evidence_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-006-01",
+                "page_end": 1,
+                "page_start": 1,
+                "section": "4.1. Indications thérapeutiques",
+                "source_document_id": "IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5",
+                "source_pdf": "Pharmeazor/documents/Ibuprofène/raw/IBUPROFENE ALMUS 400 mg, comprimé pelliculé RCP .pdf",
+                "supporting_passage_text": "4.1. Indications thérapeutiques\n Traitement symptomatique des affections douloureuses d'intensité légère à modérée et/ou des états\nfébriles.\n Dysménorrhées après recherche étiologique.\n Traitement de la crise de migraine légère à modérée, avec ou sans aura.\n Traitement des douleurs modérées dans l'arthrose (hanche, genou).",
+                "supporting_passage_excerpt": "4.1. Indications thérapeutiques  Traitement symptomatique des affections douloureuses d'intensité légère à modérée et/ou des états fébriles.  Dysménorrhées après recherche étiologique.  Traitement de la crise de migraine légère à modérée, avec ou sans aura.  Traitement des douleurs modérées dans l'arthrose (hanche, genou)."
+              }
+            ]
+          }
+        ],
+        "evidence_summary": {
+          "graph_relations_found": 3,
+          "distinct_source_passages_found": 1,
+          "distinct_source_documents_found": 1
+        }
+      }
+    },
+    {
+      "test_id": "R04",
+      "question": "Peut-on associer l'ibuprofène et la warfarine ?",
+      "expected_intent": "interaction",
+      "expected_medicine_id": "M002",
+      "purpose": "Safe no-evidence result until interaction edges exist.",
+      "outcome": {
+        "status": "evidence_found",
+        "message": "Evidence-backed graph relations found. Any future LLM response must use only this evidence packet.",
+        "medicine": {
+          "medicine_id": "M002",
+          "standardized_dci": "ibuprofène",
+          "matched_alias": "ibuprofène"
+        },
+        "intent": "interaction",
+        "selected_relation": "interacts_with",
+        "selected_context": "anticoagulants",
+        "trace": [
+          {
+            "step": 1,
+            "action": "receive_question",
+            "question": "Peut-on associer l'ibuprofène et la warfarine ?"
+          },
+          {
+            "step": 2,
+            "action": "identify_medicine",
+            "matches": [
+              {
+                "medicine_id": "M002",
+                "standardized_dci": "ibuprofène",
+                "matched_alias": "ibuprofène"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "action": "identify_intent",
+            "matches": [
+              {
+                "intent": "interaction",
+                "matched_keywords": [
+                  "associer"
+                ],
+                "status": "pending_graph_data"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "action": "identify_context",
+            "matches": [
+              {
+                "context": "anticoagulants",
+                "matched_keywords": [
+                  "warfarine"
+                ],
+                "priority": 70
+              }
+            ],
+            "selected_context": "anticoagulants"
+          },
+          {
+            "step": 5,
+            "action": "query_graph_relation",
+            "medicine_id": "M002",
+            "relation": "interacts_with",
+            "matching_edge_count": 26
+          },
+          {
+            "step": 6,
+            "action": "filter_and_return_evidence",
+            "evidence_relation_count": 1
+          }
+        ],
+        "evidence": [
+          {
+            "relation": {
+              "subject_id": "med:M002",
+              "predicate": "interacts_with",
+              "object_id": "interaction:anticoagulants_oraux_127776dbb7ee",
+              "object_label": "Anticoagulants oraux",
+              "verification_status": "extracted_not_manually_verified"
+            },
+            "match": {
+              "shared_question_terms": [],
+              "shared_term_count": 0,
+              "context": "anticoagulants",
+              "context_evidence_keywords_matched": [
+                "anticoagulants oraux"
+              ]
+            },
+            "evidence": [
+              {
+                "evidence_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-010-03",
+                "page_end": 7,
+                "page_start": 7,
+                "section": "4.5. Interactions avec d'autres médicaments et autres formes d'interactions",
+                "source_document_id": "IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5",
+                "source_pdf": "Pharmeazor/documents/Ibuprofène/raw/IBUPROFENE ALMUS 400 mg, comprimé pelliculé RCP .pdf",
+                "supporting_passage_text": "Associations déconseillées\n(Voir rubrique 4.4)\n+ Autres AINS\nMajoration du risque ulcérogène et hémorragique digestif.\n+ Acide acétylsalicylique\nMajoration du risque ulcérogène et hémorragique digestif. Des données expérimentales suggèrent que\nl'ibuprofène peut inhiber de façon compétitive l'effet antiagrégant plaquettaire d'une faible dose\nd'acide acétylsalicylique lorsqu'ils sont pris de façon concomitante. Bien que ces données présentent des\nincertitudes quant à l’extrapolation à la situation clinique, la possibilité que l’utilisation à long terme\nd’ibuprofène réduise l’effet cardioprotecteur de faibles doses d’acide acétylsalicylique ne peut être\nexclue. En ce qui concerne l'ibuprofène utilisé de façon occasionnelle, la survenue d'un effet\ncliniquement pertinent apparaît peu probable (voir rubrique 5.1).\n+ Anticoagulants oraux\nAugmentation du risque hémorragique de l'anticoagulant oral (agression de la muqueuse gastro-\nduodénale par les AINS). Les AINS sont susceptibles de majorer les effets des anticoagulants comme la\nwarfarine (voir rubrique 4.4).\nSi l'association ne peut être évitée, surveillance clinique et biologique étroite.\n+ Héparines (doses curatives et/ou sujet âgé)\nAugmentation du risque hémorragique (agression de la muqueuse gastro-duodénale par les AINS).\nSi l'association ne peut être évitée, surveillance clinique étroite.\n+ Lithium\nAugmentation de la lithémie pouvant atteindre des valeurs toxiques (diminution de l'excrétion rénale du\nlithium).",
+                "supporting_passage_excerpt": "…dioprotecteur de faibles doses d’acide acétylsalicylique ne peut être exclue. En ce qui concerne l'ibuprofène utilisé de façon occasionnelle, la survenue d'un effet cliniquement pertinent apparaît peu probable (voir rubrique 5.1). + Anticoagulants oraux Augmentation du risque hémorragique de l'anticoagulant oral (agression de la muqueuse gastro- duodénale par les AINS). Les AINS sont susceptibles de majorer les effets des anticoagulants comme la warfarine (voir rubrique 4.4). Si l'association ne peut être évitée, surveillance clinique et biologique étroite. + Héparines (doses curatives et/ou sujet âgé) Augmentation du risque hémorragique (agression de la muqueuse gastro-duodénale par les AIN…"
+              }
+            ]
+          }
+        ],
+        "evidence_summary": {
+          "graph_relations_found": 1,
+          "distinct_source_passages_found": 1,
+          "distinct_source_documents_found": 1
+        }
+      }
+    },
+    {
+      "test_id": "R05",
+      "question": "Ce médicament est-il interdit pendant la grossesse ?",
+      "expected_intent": "contraindication",
+      "expected_medicine_id": null,
+      "purpose": "Safe uncertainty when no medicine is named.",
+      "outcome": {
+        "status": "uncertain_medicine",
+        "message": "No single medicine could be identified from the known DCI/aliases.",
+        "trace": [
+          {
+            "step": 1,
+            "action": "receive_question",
+            "question": "Ce médicament est-il interdit pendant la grossesse ?"
+          },
+          {
+            "step": 2,
+            "action": "identify_medicine",
+            "matches": []
+          }
+        ],
+        "evidence": []
+      }
+    }
+  ]
+}

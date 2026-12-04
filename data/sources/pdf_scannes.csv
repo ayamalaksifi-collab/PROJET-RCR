@@ -1,0 +1,30 @@
+﻿doc_id,medicament,fichier,source,pages,couche_texte,statut,chemin
+D009,Amoxicilline + Acide clavulanique,01_Nourrissons_100mg_12.5mg_mL_RCP.pdf,Base de données publique des médicaments (France),20,non,scanné - à décider,Pharmeazor/documents/Amoxicilline + Acide clavulanique/raw/01_Nourrissons_100mg_12.5mg_mL_RCP.pdf
+D010,Amoxicilline + Acide clavulanique,02_Enfants_100mg_12.5mg_mL_Fiche_info.pdf,Base de données publique des médicaments (France),5,non,scanné - à décider,Pharmeazor/documents/Amoxicilline + Acide clavulanique/raw/02_Enfants_100mg_12.5mg_mL_Fiche_info.pdf
+D014,Azithromycine,01_ARROW_250mg_comprime_pellicule.pdf,Base de données publique des médicaments (France),20,non,scanné - à décider,Pharmeazor/documents/Azithromycine/raw/01_ARROW_250mg_comprime_pellicule.pdf
+D015,Azithromycine,02_ARROW_LAB_500mg_comprime_pellicule_secable.pdf,Base de données publique des médicaments (France),18,non,scanné - à décider,Pharmeazor/documents/Azithromycine/raw/02_ARROW_LAB_500mg_comprime_pellicule_secable.pdf
+D021,Ceftriaxone,Rcp_arrow_1g_10mL_IV.pdf,Base de données publique des médicaments (France),25,non,scanné - à décider,Pharmeazor/documents/Ceftriaxone/Raw/Rcp_arrow_1g_10mL_IV.pdf
+D022,Ceftriaxone,Rcp_arrow_1g_3.5mL_IM.pdf,Base de données publique des médicaments (France),30,non,scanné - à décider,Pharmeazor/documents/Ceftriaxone/Raw/Rcp_arrow_1g_3.5mL_IM.pdf
+D023,Ceftriaxone,Rcp_arrow_500mg_2mL_IM.pdf,Base de données publique des médicaments (France),31,non,scanné - à décider,Pharmeazor/documents/Ceftriaxone/Raw/Rcp_arrow_500mg_2mL_IM.pdf
+D024,Ciprofloxacine,Fiche_info_arrow_500mg.pdf,Base de données publique des médicaments (France),5,non,scanné - à décider,Pharmeazor/documents/Ciprofloxacine/Raw/Fiche_info_arrow_500mg.pdf
+D026,Ciprofloxacine,Rcp_arrow_250mg.pdf,Base de données publique des médicaments (France),31,non,scanné - à décider,Pharmeazor/documents/Ciprofloxacine/Raw/Rcp_arrow_250mg.pdf
+D027,Ciprofloxacine,Rcp_arrow_500mg.pdf,Base de données publique des médicaments (France),31,non,scanné - à décider,Pharmeazor/documents/Ciprofloxacine/Raw/Rcp_arrow_500mg.pdf
+D028,Ciprofloxacine,Rcp_arrow_750mg.pdf,Base de données publique des médicaments (France),32,non,scanné - à décider,Pharmeazor/documents/Ciprofloxacine/Raw/Rcp_arrow_750mg.pdf
+D030,Clarithromycine,Rcp_arrow_25mgmL_susp_1.pdf,Base de données publique des médicaments (France),36,non,scanné - à décider,Pharmeazor/documents/Clarithromycine/Raw/Rcp_arrow_25mgmL_susp_1.pdf
+D031,Clarithromycine,Rcp_arrow_500mg_cp.pdf,Base de données publique des médicaments (France),35,non,scanné - à décider,Pharmeazor/documents/Clarithromycine/Raw/Rcp_arrow_500mg_cp.pdf
+D032,Clarithromycine,Rcp_arrow_50mgmL_susp.pdf,Base de données publique des médicaments (France),36,non,scanné - à décider,Pharmeazor/documents/Clarithromycine/Raw/Rcp_arrow_50mgmL_susp.pdf
+D034,Clindamycine,Rcp_kabi_600mg_4ml_inj.pdf,Base de données publique des médicaments (France),12,non,scanné - à décider,Pharmeazor/documents/Clindamycine/Raw/Rcp_kabi_600mg_4ml_inj.pdf
+D035,Clindamycine,Rcp_viatris_150mg_gelule.pdf,Base de données publique des médicaments (France),14,non,scanné - à décider,Pharmeazor/documents/Clindamycine/Raw/Rcp_viatris_150mg_gelule.pdf
+D037,Cotrimoxazole,Rcp_teva_800mg_160mg.pdf,Base de données publique des médicaments (France),21,non,scanné - à décider,Pharmeazor/documents/Cotrimoxazole/Raw/Rcp_teva_800mg_160mg.pdf
+D038,Céfixime,01_Cefixime_ARROW_LAB_200mg_comprime.pdf,Base de données publique des médicaments (France),12,non,scanné - à décider,Pharmeazor/documents/Céfixime/raw/01_Cefixime_ARROW_LAB_200mg_comprime.pdf
+D039,Céfixime,02_Cefixime_ARROW_ENFANTS_100mg_5mL_suspension.pdf,Base de données publique des médicaments (France),12,non,scanné - à décider,Pharmeazor/documents/Céfixime/raw/02_Cefixime_ARROW_ENFANTS_100mg_5mL_suspension.pdf
+D048,Doxycycline,Rcp_arrow_100mg_pell.pdf,Base de données publique des médicaments (France),14,non,scanné - à décider,Pharmeazor/documents/Doxycycline/Raw/Rcp_arrow_100mg_pell.pdf
+D049,Doxycycline,Rcp_arrowlab_100mg_sec.pdf,Base de données publique des médicaments (France),14,non,scanné - à décider,Pharmeazor/documents/Doxycycline/Raw/Rcp_arrowlab_100mg_sec.pdf
+D054,Gentamicine,Rcp_panpharma_10mg.pdf,Base de données publique des médicaments (France),23,non,scanné - à décider,Pharmeazor/documents/Gentamicine/Raw/Rcp_panpharma_10mg.pdf
+D055,Gentamicine,Rcp_panpharma_160mg.pdf,Base de données publique des médicaments (France),23,non,scanné - à décider,Pharmeazor/documents/Gentamicine/Raw/Rcp_panpharma_160mg.pdf
+D056,Gentamicine,Rcp_panpharma_40mg.pdf,Base de données publique des médicaments (France),23,non,scanné - à décider,Pharmeazor/documents/Gentamicine/Raw/Rcp_panpharma_40mg.pdf
+D057,Gentamicine,Rcp_panpharma_80mg.pdf,Base de données publique des médicaments (France),23,non,scanné - à décider,Pharmeazor/documents/Gentamicine/Raw/Rcp_panpharma_80mg.pdf
+D070,Lévofloxacine,Fiche_info_arrowlab_500mg.pdf,Base de données publique des médicaments (France),4,non,scanné - à décider,Pharmeazor/documents/Lévofloxacine/Raw/Fiche_info_arrowlab_500mg.pdf
+D072,Lévofloxacine,Rcp_accord_500mg.pdf,Base de données publique des médicaments (France),25,non,scanné - à décider,Pharmeazor/documents/Lévofloxacine/Raw/Rcp_accord_500mg.pdf
+D079,Métronidazole,Rcp_arrow_250mg.pdf,Base de données publique des médicaments (France),18,non,scanné - à décider,Pharmeazor/documents/Métronidazole/Raw/Rcp_arrow_250mg.pdf
+D080,Métronidazole,Rcp_arrow_500mg.pdf,Base de données publique des médicaments (France),18,non,scanné - à décider,Pharmeazor/documents/Métronidazole/Raw/Rcp_arrow_500mg.pdf
