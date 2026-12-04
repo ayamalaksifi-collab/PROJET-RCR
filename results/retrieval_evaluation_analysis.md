@@ -24,7 +24,7 @@ Les deux runs utilisent exactement les mêmes questions et les mêmes systèmes 
 | Q03 | 0 / – / 0 | 0 / – / 0 | **Aucun terme commun.** Le chunk attendu (4.3) dit « enfant de moins de 15 ans » ; la question dit « adolescent de 14 ans ». Il faut déduire 14 < 15, ce que ni BM25 ni le modèle d'embeddings ne fait. Le chunk mélange plusieurs contre-indications (hépatique, rénale, cardiaque, grossesse), ce qui dilue le signal sur l'âge. |
 | Q04 | 1 / 1 / 1.00 | 1 / 1 / 1.00 | Succès. |
 | Q05 | 1 / 1 / 1.00 | 0 / – / 0 | **Mauvais produit.** Le top-1 sémantique vient d'un autre RCP d'aspirine (EG Labo) et le top-2 est un passage de 4.4 sur l'enfant, pas le « RÉSERVÉ À L'ADULTE » de 4.2. Le modèle ne distingue pas la forme injectable. |
-| Q06 | 1 / 1 / 1.00 | 0 / – / 0 | **Autre RCP et autre section.** Le top-1 vient du RCP EG Labo et le chunk Panpharma remonte en 4.6 au lieu de 4.3. L'information est peut-être équivalente, à vérifier avant de parler d'échec réel. |
+| Q06 | 1 / 1 / 1.00 | 0 / – / 0 | **Mauvais produit et mauvais passage.** Top-1 et top-2 viennent du RCP EG Labo (aspirine orale 500 mg) ; le top-3 est un chunk Panpharma de 4.6 sur les doses ≤ 100 mg/jour, qui ne mentionne pas le stade de contre-indication. Le chunk attendu (4.3, Panpharma) n'apparaît pas. Échec réel, vérifié sur les PDF. |
 | Q07 | 1 / 1 / 1.00 | 1 / 2 / 0.50 | Succès (sémantique : bon chunk au rang 2). |
 | Q08 | 1 / 1 / 1.00 | 1 / 2 / 0.50 | Succès (sémantique : bon chunk au rang 2). |
 | Q09 | 1 / 1 / 1.00 | 1 / 1 / 1.00 | Succès. |
@@ -39,9 +39,9 @@ Les totaux de ce tableau retombent sur les valeurs du dernier run : BM25 10,333/
 
 ## 3. Observations
 
-- Le chunk titre « 1. DENOMINATION DU MEDICAMENT », très court et réduit au nom du produit, arrive en tête en BM25 pour Q03, Q10 et Q13, soit 3 des 4 échecs de BM25 (Q02, Q03, Q10, Q13).
-- Pour la sémantique, Q05 et Q06 sont des confusions de produit entre RCP d'une même DCI (M006 compte plusieurs RCP).
-- Les deux méthodes divergent sur Q05 et Q06 (BM25 gagne) et sur Q13 (sémantique gagne) : elles sont plutôt complémentaires.
+- Le chunk titre « 1. DENOMINATION DU MEDICAMENT », très court et réduit au nom du produit, arrive en tête en BM25 pour Q03, Q10 et Q13, soit 3 des 4 échecs de BM25 (Q02, Q03, Q10, Q13). Explication probable : BM25 favorise les textes courts dont les termes recoupent la question ; non testé par ablation.
+- Pour la sémantique, Q05 est une confusion de produit ; Q06 mélange confusion de produit (RCP EG Labo en tête) et mauvais passage (chunk Panpharma 4.6 sur les faibles doses).
+- Les deux méthodes divergent sur Q05 et Q06 (BM25 gagne) et sur Q13 (sémantique gagne) : sur ce jeu, elles semblent plutôt complémentaires, mais trois questions ne suffisent pas pour l'affirmer.
 - Q02, Q03 et Q10 échouent pour les deux méthodes (sémantique : 5 échecs au total, avec Q05 et Q06) à cause d'un écart entre la formulation de la question et celle du RCP (« entreposer » / « conserver », « 14 ans » / « moins de 15 ans », « épileptique » / « troubles convulsifs »).
 - Pas de troncature : la limite de chunk est de 110 tokens pour une limite de 128 du modèle MiniLM (`retrieval_chunks_metadata.json`). Les échecs ne s'expliquent pas par un découpage trop long.
 
@@ -66,10 +66,11 @@ Sur ce jeu de 15 questions, BM25 (11/15, MRR@3 = 0,689) et la recherche sémanti
 
 ## 6. Limites et points ouverts
 
-- Scoring par identifiant exact : il sous-estime la qualité du retrieval quand plusieurs chunks contiennent la même information (corrigé pour Q14 ; Q06 reste à examiner).
+- Scoring par identifiant exact : il sous-estime la qualité du retrieval quand plusieurs chunks contiennent la même information (corrigé pour Q14). Q06 a été examiné sur les PDF : les chunks remontés ne contiennent pas l'information demandée (stade de contre-indication pour des doses > 100 mg/jour, présente en 4.3 du RCP Panpharma). Échec réel, pas un faux négatif d'identifiant ; le ground truth n'est pas modifié.
 - Les causes des échecs sont établies à partir du texte des chunks attendus (`retrieval_chunks.jsonl`) et des top-3 retournés. Elles n'ont pas été testées par ablation.
-- On ne sait pas si BM25 indexe `text` ou `embedding_text` (ce dernier commence par la DCI) : à vérifier dans le code.
-- **L'avant/après de la correction sur les 3 questions rénales demandé par l'enseignant n'est pas dans ce fichier** : aucune trace dans les fichiers de résultats actuels. À ajouter uniquement avec des résultats réels.
+- BM25 et la recherche sémantique indexent le même champ, `embedding_text` (DCI + section + texte du passage), d'après `build_bm25_index.py` et `build_semantic_index.py`. La différence entre les deux méthodes ne vient donc pas du texte indexé.
+- Les deux méthodes reçoivent le même filtre : `medicine_id` de la question (`evaluate_retrieval.py`, lignes 115-122), appliqué avant le classement dans `build_bm25_index.py` et `build_semantic_index.py`. Ce filtre porte sur la DCI (ex. M006) et non sur le RCP : plusieurs RCP d'une même DCI restent en concurrence, ce qui explique les confusions de produit de Q05 et Q06.
+- L'effet de la correction sur les contre-indications rénales n'a pas été mesuré sur ce jeu de questions (Q01–Q15 ne contient aucune question rénale).
 
 ## 7. Reproductibilité
 
