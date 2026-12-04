@@ -160,7 +160,7 @@
     "source_of_judgement": "RCP, section 4.3, page 2",
     "review_status": "manually_verified"
   },
-    {
+  {
     "question_id": "Q11",
     "question": "Quelle est la dose maximale de paracétamol par jour chez un adulte pesant moins de 50 kg ?",
     "medicine_id": "M001",
@@ -220,12 +220,16 @@
     "category": "pregnancy",
     "question_style": "lexical",
     "expected_retrieval_chunk_ids": [
-      "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-008-01-06"
+      "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-008-01-06",
+      "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-009-02-02",
+      "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-011-01-01"
     ],
     "expected_parent_passage_ids": [
-      "RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-008-01"
+      "RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-008-01",
+      "RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-009-02",
+      "RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-011-01"
     ],
-    "source_of_judgement": "RCP diclofénac Arrow 50 mg, section 4.3, page 3",
+    "source_of_judgement": "RCP diclofénac Arrow 50 mg, sections 4.3 (p.3-4), 4.4 (p.4), 4.6 (p.13)",
     "review_status": "manually_verified"
   },
   {

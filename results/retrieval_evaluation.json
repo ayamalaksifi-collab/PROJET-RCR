@@ -3,12 +3,12 @@
     "question_count": 15,
     "top_k": 3,
     "bm25": {
-      "hit@3": 0.6666666666666666,
-      "mrr@3": 0.6222222222222221
+      "hit@3": 0.7333333333333333,
+      "mrr@3": 0.6888888888888888
     },
     "semantic": {
-      "hit@3": 0.6,
-      "mrr@3": 0.5333333333333333
+      "hit@3": 0.6666666666666666,
+      "mrr@3": 0.6
     },
     "note": "A question is a hit if at least one expected chunk appears in the top-k. MRR uses the rank of the first expected chunk."
   },
@@ -1243,12 +1243,14 @@
       "question": "À partir de quel stade de la grossesse DICLOFENAC ARROW 50 mg est-il contre-indiqué ?",
       "medicine_id": "M003",
       "expected_retrieval_chunk_ids": [
-        "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-008-01-06"
+        "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-008-01-06",
+        "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-009-02-02",
+        "RET-RCP-M003-DICLOFENAC_ARROW_50_MG_COMPRIME_GAST-12737ae3c9-011-01-01"
       ],
       "bm25": {
-        "hit_at_k": 0,
-        "reciprocal_rank": 0.0,
-        "first_relevant_rank": null,
+        "hit_at_k": 1,
+        "reciprocal_rank": 1.0,
+        "first_relevant_rank": 1,
         "top_results": [
           {
             "rank": 1,
@@ -1289,9 +1291,9 @@
         ]
       },
       "semantic": {
-        "hit_at_k": 0,
-        "reciprocal_rank": 0.0,
-        "first_relevant_rank": null,
+        "hit_at_k": 1,
+        "reciprocal_rank": 1.0,
+        "first_relevant_rank": 1,
         "top_results": [
           {
             "rank": 1,
