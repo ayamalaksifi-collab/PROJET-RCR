@@ -23,7 +23,21 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 INDEX_DIR = PROJECT_DIR / "data" / "indexes"
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 RRF_K = 60
+SYNONYMS = {
+    "entreposer": "conserver conservation",
+    "épileptique": "convulsions troubles convulsifs épilepsie",
+    "epileptique": "convulsions troubles convulsifs épilepsie",
+    "adolescent": "enfant de moins de 15 ans",
+    "reins": "rénale insuffisance rénale",
+    "rein": "rénale insuffisance rénale",
+    "très mal": "sévère",
+    "enceinte": "grossesse",
+}
 
+def expand_query(q: str) -> str:
+    low = q.lower()
+    extra = [v for k, v in SYNONYMS.items() if k in low]
+    return q + " " + " ".join(extra) if extra else q
 
 def load_module(name: str, path: Path):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -62,7 +76,7 @@ def reciprocal_rank_fusion(
     semantic_results,
     top_k,
     rrf_k=RRF_K,
-    bm25_weight=2.0,
+    bm25_weight=1.0,
     semantic_weight=1.0,
 ):
     """Fuse BM25 and semantic rankings using weighted RRF."""
@@ -83,7 +97,7 @@ def reciprocal_rank_fusion(
                     "semantic_rank": None,
                 }
 
-            fused[chunk_id]["rrf_score"] += 1.0 / (rrf_k + item["rank"])
+            fused[chunk_id]["rrf_score"] += weight / (rrf_k + item["rank"])
 
             fused[chunk_id][f"{method}_rank"] = item["rank"]
 
@@ -115,10 +129,11 @@ def main():
     parser.add_argument("--top-k", type=int, default=3)
     parser.add_argument("--candidate-k", type=int, default=50)
     parser.add_argument("--output-dir", type=Path, default=PROJECT_DIR / "results")
+    parser.add_argument("--bm25-weight", type=float, default=1.0)
+    parser.add_argument("--expand", action="store_true")
     args = parser.parse_args()
-
     if args.top_k < 1 or args.candidate_k < args.top_k:
-        parser.error("--top-k must be positive and --candidate-k must be >= --top-k")
+       parser.error("--top-k must be positive and --candidate-k must be >= --top-k")
 
     questions_path = args.questions if args.questions.is_absolute() else PROJECT_DIR / args.questions
     chunks_path = INDEX_DIR / "clinical_embedding_metadata.jsonl"
@@ -164,7 +179,9 @@ def main():
     detailed = []
     for q in questions:
         qid = q["question_id"]
-        query = q["question"]
+        query = expand_query(q["question"]) if args.expand else q["question"]
+        if args.expand and query != q["question"]:
+            print("   REQUETE ETENDUE:", query)
         medicine_id = q.get("medicine_id") or None
         expected = set(q["expected_retrieval_chunk_ids"])
 
@@ -179,9 +196,9 @@ def main():
         bm25_results = bm25_candidates[:args.top_k]
         semantic_results = semantic_candidates[:args.top_k]
         hybrid_results = reciprocal_rank_fusion(
-            bm25_candidates, semantic_candidates, args.top_k
+        bm25_candidates, semantic_candidates, args.top_k,
+        bm25_weight=args.bm25_weight,
         )
-
         bm25_metric = metric_for_question(bm25_results, expected)
         semantic_metric = metric_for_question(semantic_results, expected)
         hybrid_metric = metric_for_question(hybrid_results, expected)
