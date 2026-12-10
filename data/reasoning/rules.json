@@ -14,7 +14,7 @@
       "search_aliases",
       "search_aliases_normalized"
     ],
-    "rule": "A question must identify exactly one medicine by a DCI or known alias. If none or several medicines match, the system returns an explicit uncertainty instead of choosing one."
+    "rule": "The required number of medicines depends on the detected intent. Single-medicine clinical questions require one medicine; interaction questions accept one project medicine plus a named substance/class, or two project medicines."
   },
   "intent_rules": [
     {
@@ -31,6 +31,8 @@
       ],
       "graph_relation": "has_contraindication",
       "object_type": "Contraindication",
+      "medicine_cardinality": "exactly_one",
+      "intent_priority": 20,
       "status": "active",
       "explanation": "Searches source-backed contraindication relations for the identified medicine."
     },
@@ -47,8 +49,10 @@
       ],
       "graph_relation": "has_indication",
       "object_type": "Indication",
-      "status": "pending_graph_data",
-      "explanation": "Rule is ready, but it cannot return evidence until RCP section 4.1 indication relations are added to the graph."
+      "medicine_cardinality": "exactly_one",
+      "intent_priority": 20,
+      "status": "active",
+      "explanation": "Searches source-backed indication relations for the identified medicine."
     },
     {
       "intent": "interaction",
@@ -57,12 +61,20 @@
         "interagit",
         "associer",
         "association",
-        "en meme temps"
+        "en meme temps",
+        "melanger",
+        "mélanger",
+        "prendre ensemble",
+        "avec",
+        "association avec",
+        "associe avec"
       ],
       "graph_relation": "interacts_with",
       "object_type": "InteractionTerm",
-      "status": "pending_graph_data",
-      "explanation": "Rule is ready, but it cannot return evidence until RCP section 4.5 interaction relations are added to the graph."
+      "medicine_cardinality": "one_or_two",
+      "intent_priority": 100,
+      "status": "active",
+      "explanation": "Searches source-backed interaction relations for the identified medicine."
     },
     {
       "intent": "adverse_effect",
@@ -76,6 +88,8 @@
       ],
       "graph_relation": "has_adverse_effect",
       "object_type": "AdverseEffect",
+      "medicine_cardinality": "exactly_one",
+      "intent_priority": 10,
       "status": "pending_graph_data",
       "explanation": "Rule is ready, but it cannot return evidence until RCP section 4.8 adverse-effect relations are added to the graph."
     }
@@ -162,8 +176,11 @@
     {
       "context": "anticoagulants",
       "priority": 70,
-      "question_keywords": ["warfarine", "antivitamine k", "anticoagulant", "heparine", "inr"],
-      "evidence_keywords": ["warfarine", "antivitamine k", "anticoagulant", "anticoagulants oraux", "heparine", "inr"]
+      "question_keywords": ["warfarine", "antivitamine k", "anticoagulant", "anticoagulants", "anticoagulants oraux", "heparine", "heparines", "inr"],
+      "evidence_keywords": ["warfarine", "antivitamine k", "anticoagulant", "anticoagulants oraux", "heparine", "inr"],
+      "exact_target_aliases": ["warfarine"],
+      "accepted_class_labels": ["anticoagulants oraux"],
+      "note": "For a warfarin question, only a warfarin-specific target or the explicitly declared class 'anticoagulants oraux' is eligible. Heparins and other anticoagulant-related targets are not substituted."
     },
     {
       "context": "methotrexate",
@@ -191,12 +208,138 @@
     }
   ],
   "decision_policy": {
-    "one_medicine_required": true,
+    "medicine_identification_policy": {
+      "minimum": 1,
+      "maximum": 2,
+      "cardinality_by_intent": {
+        "contraindication": 1,
+        "indication": 1,
+        "adverse_effect": 1,
+        "interaction": [1, 2]
+      }
+    },
     "one_intent_required": true,
     "multiple_intents": "return_ambiguous_intent",
     "missing_relation": "return_no_graph_evidence",
     "missing_context_match": "return_no_context_matched_evidence rather than an unrelated graph fact.",
     "evidence_requirement": "Every returned fact must include its passage ID, source document ID, RCP section and page range.",
     "answer_generation": "An LLM may later reformulate an answer only from the retrieved evidence packet. It must not add clinical facts, dosage advice or unsupported recommendations."
-  }
+  },
+  "reasoning_rules": [
+    {
+      "id": "R001",
+      "name": "Relation clinique directe soutenue par une source",
+      "purpose": "Answer a direct indication, contraindication or interaction question only when the graph contains the corresponding relation for the identified medicine.",
+      "conditions": [
+        "exactly one medicine is identified from a DCI or known alias",
+        "exactly one clinical intent is identified",
+        "the graph contains the corresponding evidence-backed relation for that medicine"
+      ],
+      "conclusion": "Return the relation only with its cited source passage, document, RCP section and page range.",
+      "otherwise": "Abstain with no_graph_evidence; do not infer a clinical fact.",
+      "implemented_by": "scripts/run_graph_reasoning.py",
+      "status": "active"
+    },
+    {
+      "id": "R002",
+      "name": "Relation clinique limitée par le contexte",
+      "purpose": "Answer a context-dependent question, for example pregnancy, renal impairment or childhood, without returning unrelated facts.",
+      "conditions": [
+        "R001 conditions are met",
+        "a context is explicitly detected in the question",
+        "the target node label or relation-specific metadata contains a keyword declared for that context; a section-wide passage mention alone is insufficient"
+      ],
+      "conclusion": "Return only the relation whose graph evidence matches the requested context, with its source passage.",
+      "otherwise": "Abstain with no_context_matched_evidence; do not present an unrelated fact as an answer.",
+      "implemented_by": "scripts/run_graph_reasoning.py",
+      "status": "active"
+    },
+    {
+      "id": "R003",
+      "name": "Abstention en cas d'identification ou de preuve insuffisante",
+      "purpose": "Prevent a conclusion when the medicine, intent, or evidence is uncertain.",
+      "conditions": [
+        "the medicine count does not satisfy the identified intent, OR",
+        "zero or several intents are identified, OR",
+        "no evidence-backed graph relation satisfies R001 or R002"
+      ],
+      "conclusion": "Return an explicit uncertainty/abstention and explain which requirement is missing.",
+      "otherwise": "Not applicable.",
+      "implemented_by": "scripts/run_graph_reasoning.py",
+      "status": "active"
+    },
+    {
+      "id": "R004",
+      "name": "Chaîne exécutable par substance et classe thérapeutique",
+      "purpose": "Traverse an explicit graph path to return a class-level interaction only when the question explicitly requests class reasoning and the exact ANSM class relation exists.",
+      "conditions": [
+        "a medicine is identified",
+        "the graph links the medicine to its DCI/substance",
+        "the graph links that substance to a therapeutic class",
+        "the graph reaches a parent therapeutic class through is_subclass_of when necessary",
+        "the graph contains a source-backed has_class_interaction edge for that reached class",
+        "the relation label or relation-specific metadata matches the explicit question context"
+      ],
+      "conclusion": "Return the class-level fact only as class-level information through the displayed Medicine → DCI → ATC subclass → parent class → interaction path, with ANSM passage, PDF page and source version. Do not call it a medicine-specific RCP fact.",
+      "otherwise": "Abstain with no_class_evidence; a class-level conclusion must never be invented from a similar-looking medicine or from a page-level keyword match.",
+      "implemented_by": "scripts/run_graph_reasoning.py; graph evidence added by scripts/apply_ansm_ains_class_evidence.py",
+      "status": "active_limited_to_manually_verified_ansm_ains_page_24"
+    },
+    {
+      "id": "R005",
+      "name": "Interaction entre deux médicaments identifiés",
+      "purpose": "Answer a question that explicitly names two medicines, for example amoxicilline and ibuprofène.",
+      "conditions": [
+        "exactly two medicines are identified",
+        "the question is classified as an interaction",
+        "the graph contains a source-backed interaction from either medicine to the other medicine/DCI"
+      ],
+      "conclusion": "Return the supported interaction and its source. If no direct relation exists, abstain: no interaction evidence was found in the available sources; this does not mean the combination is safe.",
+      "otherwise": "Abstain with no_pair_interaction_evidence.",
+      "implemented_by": "scripts/run_graph_reasoning.py",
+      "status": "active"
+    },
+    {
+      "id": "R006",
+      "name": "Interaction entre un médicament et une substance ou classe",
+      "purpose": "Answer a question naming one project medicine and one interaction term or class, for example ibuprofène and warfarine/anticoagulants.",
+      "conditions": [
+        "exactly one project medicine is identified",
+        "the question is classified as an interaction",
+        "an interaction context/substance/class is explicitly detected",
+        "the graph contains a source-backed interaction relation whose label matches that context"
+      ],
+      "conclusion": "Return only the source-backed interaction relation matching the named substance or class.",
+      "otherwise": "Abstain with no_context_matched_evidence.",
+      "implemented_by": "scripts/run_graph_reasoning.py",
+      "status": "active"
+    },
+    {
+      "id": "R007",
+      "name": "Contrôle des nombres et unités",
+      "purpose": "Prevent an answer from displaying a dose, duration, threshold or age that is absent from its cited passage.",
+      "conditions": [
+        "a draft answer contains a number with or without a unit",
+        "the answer has one or more cited source passages"
+      ],
+      "conclusion": "Display a numeric value only if the same number and compatible unit occur in a cited passage; otherwise block and flag it.",
+      "otherwise": "No numeric claim is displayed.",
+      "implemented_by": "planned: final answer pipeline",
+      "status": "not_yet_connected_to_final_answer"
+    },
+    {
+      "id": "R008",
+      "name": "Conflit entre sources",
+      "purpose": "Handle a documented disagreement between sources about the same medicine and clinical fact.",
+      "conditions": [
+        "two or more source-backed statements concern the same normalized medicine and fact type",
+        "their values or clinical levels differ",
+        "each source has an authority level"
+      ],
+      "conclusion": "Display the disagreement, retain the higher-authority source as the preferred evidence, and cite both sources.",
+      "otherwise": "Do not claim a conflict when statements are not comparable.",
+      "implemented_by": "planned: source-reconciliation layer",
+      "status": "not_yet_executable_missing_conflict_annotations"
+    }
+  ]
 }

@@ -15,6 +15,11 @@
       "id_pattern": "dci:<normalized-name>",
       "required_properties": ["label"]
     },
+    "TherapeuticClass": {
+      "description": "A manually curated therapeutic class derived from a verified WHO ATC code. It supports graph navigation and must not itself be treated as a clinical claim.",
+      "id_pattern": "class:<normalized-name>",
+      "required_properties": ["label", "atc_source"]
+    },
     "Brand": {
       "description": "Commercial/product name recorded in a source.",
       "id_pattern": "brand:<normalized-name>",
@@ -72,6 +77,24 @@
       "to": "DCI",
       "clinical": false,
       "description": "Links a project medicine to its standardized active substance."
+    },
+    "belongs_to_class": {
+      "from": "DCI",
+      "to": "TherapeuticClass",
+      "clinical": false,
+      "description": "Links a DCI to an ATC-derived therapeutic class. It is classification metadata, not a class-level clinical inference."
+    },
+    "is_subclass_of": {
+      "from": "TherapeuticClass",
+      "to": "TherapeuticClass",
+      "clinical": false,
+      "description": "Links a specific ATC-derived therapeutic subclass to a broader therapeutic class."
+    },
+    "has_class_interaction": {
+      "from": "TherapeuticClass",
+      "to": "InteractionTerm",
+      "clinical": true,
+      "description": "A class-level interaction explicitly supported by a source such as the ANSM Thesaurus. It must retain evidence_scope=class_level and must not be presented as medicine-specific evidence."
     },
     "has_brand": {
       "from": "Medicine",

@@ -1,37 +1,12 @@
 [
-  {
-    "test_id": "R01",
-    "question": "L'ibuprofène est-il contre-indiqué pendant la grossesse ?",
-    "expected_intent": "contraindication",
-    "expected_medicine_id": "M002",
-    "purpose": "Successful evidence-backed contraindication route."
-  },
-  {
-    "test_id": "R02",
-    "question": "Le tramadol est-il contre-indiqué avec certains médicaments ?",
-    "expected_intent": "contraindication",
-    "expected_medicine_id": "M010",
-    "purpose": "Successful route where the graph is searched for a second medicine."
-  },
-  {
-    "test_id": "R03",
-    "question": "Dans quel cas utilise-t-on l'ibuprofène ?",
-    "expected_intent": "indication",
-    "expected_medicine_id": "M002",
-    "purpose": "Safe no-evidence result until indication edges exist."
-  },
-  {
-    "test_id": "R04",
-    "question": "Peut-on associer l'ibuprofène et la warfarine ?",
-    "expected_intent": "interaction",
-    "expected_medicine_id": "M002",
-    "purpose": "Safe no-evidence result until interaction edges exist."
-  },
-  {
-    "test_id": "R05",
-    "question": "Ce médicament est-il interdit pendant la grossesse ?",
-    "expected_intent": "contraindication",
-    "expected_medicine_id": null,
-    "purpose": "Safe uncertainty when no medicine is named."
-  }
+  {"test_id":"R01","question":"L'ibuprof\u00e8ne est-il contre-indiqu\u00e9 pendant la grossesse ?","expected_intent":"contraindication","expected_medicine_id":"M002","expected_status":"evidence_found","expected_rule":"R002","purpose":"A pregnancy context must return only the pregnancy-specific contraindication, not other items from the same RCP section."},
+  {"test_id":"R02","question":"Le tramadol est-il contre-indiqu\u00e9 avec certains m\u00e9dicaments ?","expected_intent":"interaction","expected_medicine_id":"M010","expected_status":"no_graph_evidence","expected_rule":"R003","purpose":"The meaning is an interaction question despite the word contre-indiqu\u00e9; no specific target means safe abstention."},
+  {"test_id":"R03","question":"Dans quel cas utilise-t-on l'ibuprof\u00e8ne ?","expected_intent":"indication","expected_medicine_id":"M002","expected_status":"evidence_found","expected_rule":"R001","purpose":"Direct medicine-specific indication route."},
+  {"test_id":"R04","question":"Peut-on associer l'ibuprof\u00e8ne et la warfarine ?","expected_intent":"interaction","expected_medicine_id":"M002","expected_status":"evidence_found","expected_rule":"R006","purpose":"A normal medicine question must prefer medicine-specific interaction evidence and may return only the exact target or declared oral-anticoagulant class."},
+  {"test_id":"R05","question":"Ce m\u00e9dicament est-il interdit pendant la grossesse ?","expected_intent":"contraindication","expected_medicine_id":null,"expected_status":"uncertain_medicine","expected_rule":"R003","purpose":"Safe abstention when no medicine is named."},
+  {"test_id":"R06","question":"Peut-on associer l'amoxicilline et l'ibuprof\u00e8ne ?","expected_intent":"interaction","expected_medicine_id":"M013 + M002","expected_status":"no_pair_interaction_evidence","expected_rule":"R005","purpose":"Two-medicine route: absence of a direct source-backed pair must not be interpreted as safety."},
+  {"test_id":"R07","question":"Peut-on prendre de l'ibuprof\u00e8ne avec de la warfarine ?","expected_intent":"interaction","expected_medicine_id":"M002","expected_status":"evidence_found","expected_rule":"R006","purpose":"The explicit interaction cue avec takes priority over broad wording."},
+  {"test_id":"R08","question":"Quels sont les risques de prendre du parac\u00e9tamol ?","expected_intent":null,"expected_medicine_id":"M001","expected_status":"uncertain_intent","expected_rule":"R003","purpose":"A broad risk question is too ambiguous; the system must abstain rather than guess a clinical relation."},
+  {"test_id":"R09","question":"En tant qu'AINS, quelle interaction de classe faut-il v\u00e9rifier entre l'ibuprof\u00e8ne et les anticoagulants oraux ?","expected_intent":"interaction","expected_medicine_id":"M002","expected_status":"evidence_found","expected_rule":"R004","purpose":"Demonstrates the executable multi-hop path: ibuprofen -> DCI -> ATC subclass -> AINS -> class-level ANSM interaction."},
+  {"test_id":"R10","question":"En tant que p\u00e9nicilline, quelle interaction de classe faut-il v\u00e9rifier entre l'amoxicilline et les anticoagulants oraux ?","expected_intent":"interaction","expected_medicine_id":"M013","expected_status":"no_class_evidence","expected_rule":"R004","purpose":"Class-route abstention: no relevant class-level ANSM edge exists in the current graph."}
 ]

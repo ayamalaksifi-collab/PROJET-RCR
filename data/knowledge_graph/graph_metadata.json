@@ -1,12 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-04T02:58:42.855868+00:00",
+  "generated_at_utc": "2026-12-10T19:26:36.923566+00:00",
   "generator": "scripts/build_knowledge_graph.py",
   "ontology": "data/knowledge_graph/ontology.json",
   "inputs": [
     "data/processed/medicines_cleaned.json",
     "data/processed/nomenclature_working.json",
-    "data/processed/clinical_passages.jsonl"
+    "data/processed/clinical_passages.jsonl",
+    "data/knowledge_graph/therapeutic_class_mapping.json"
   ],
   "scope": "Baseline identity, nomenclature-product, document and passage graph with source-traceable, unverified RCP section 4.1 indication and section 4.5 interaction candidates.",
   "counts": {
@@ -14,8 +15,8 @@
     "medicine_nodes_with_documents": 40,
     "source_document_nodes": 108,
     "passage_nodes": 6414,
-    "total_nodes": 9072,
-    "total_edges": 9348,
+    "total_nodes": 9101,
+    "total_edges": 9398,
     "node_types": {
       "Brand": 619,
       "Contraindication": 98,
@@ -23,15 +24,18 @@
       "Indication": 51,
       "InteractionTerm": 452,
       "Medicine": 40,
-      "Passage": 6414,
+      "Passage": 6415,
       "PharmaceuticalForm": 131,
       "Registration": 1015,
-      "SourceDocument": 108,
-      "Strength": 104
+      "SourceDocument": 109,
+      "Strength": 104,
+      "TherapeuticClass": 27
     },
     "relation_types": {
-      "contains_passage": 6414,
+      "belongs_to_class": 40,
+      "contains_passage": 6415,
       "has_brand": 619,
+      "has_class_interaction": 5,
       "has_contraindication": 123,
       "has_dci": 40,
       "has_form": 255,
@@ -39,7 +43,8 @@
       "has_registration": 1015,
       "has_source_document": 108,
       "has_strength": 167,
-      "interacts_with": 553
+      "interacts_with": 553,
+      "is_subclass_of": 4
     }
   },
   "validation": {
@@ -89,5 +94,24 @@
       "method": "section_4_5_heading_candidate_rules",
       "verification_status": "extracted_not_manually_verified"
     }
+  },
+  "therapeutic_class_layer": {
+    "classes": 26,
+    "belongs_to_class_edges": 40,
+    "all_40_medicines_mapped": true,
+    "source": "WHO Collaborating Centre for Drug Statistics Methodology, ATC/DDD Index 2026, https://atcddd.fhi.no/atc_ddd_index/ (already recorded per medicine in data/processed/medicines_cleaned.json)",
+    "clinical_claims_added": 0,
+    "verification_status": "manually_curated_from_verified_atc",
+    "note": "This layer adds classification only. It does not assert that a medicine inherits a class-level clinical fact."
+  },
+  "ansm_class_evidence_layer": {
+    "parent_class_nodes": 1,
+    "subclass_edges": 4,
+    "ansm_document_nodes": 1,
+    "ansm_passage_nodes": 1,
+    "class_interaction_edges": 5,
+    "source_version": "September 2023",
+    "scope": "Only manually checked AINS class interactions from ANSM PDF page 24.",
+    "safety_note": "These edges are class_level evidence and must never be presented as medicine-specific RCP facts."
   }
 }
