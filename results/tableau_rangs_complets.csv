@@ -1,0 +1,26 @@
+﻿id,dci,categorie,style,bm25_avant,sem_avant,hyb_avant,bm25_apres,sem_apres,hyb_apres
+Q01,ibuprofène,dosage_adult,lexical,1,1,1,1,1,1
+Q02,ibuprofène,storage,paraphrased,9,15,9,1,1,1
+Q03,naproxène,population_age,paraphrased,24,53,27,7,38,20
+Q04,naproxène,dosage_adult,lexical,1,1,1,1,1,1
+Q05,acide acétylsalicylique,population_age,direct,1,>200,22,1,>200,60
+Q06,acide acétylsalicylique,pregnancy,lexical,1,7,1,1,7,1
+Q07,tramadol,dosage_adult,paraphrased,1,2,1,1,2,1
+Q08,tramadol,contraindication,lexical,1,2,1,1,2,1
+Q09,néfopam,dosage_adult,direct,1,1,1,1,1,1
+Q10,néfopam,contraindication,paraphrased,80,41,76,1,17,3
+Q11,paracétamol,dosage_adult,paraphrased,3,1,2,3,1,1
+Q12,paracétamol,pregnancy,direct,1,1,1,1,1,1
+Q13,diclofénac,dosage_adult,paraphrased,10,1,2,10,1,1
+Q14,diclofénac,pregnancy,lexical,1,1,1,1,1,1
+Q15,ibuprofène,contraindication,paraphrased,1,1,1,1,1,1
+Q16,amoxicilline,dosage_adult,paraphrased,6,1,4,6,1,1
+Q17,gentamicine,treatment_duration,direct,1,21,1,1,21,1
+Q18,métronidazole,treatment_duration,paraphrased,2,2,2,2,2,2
+Q19,losartan,dosage_adult,paraphrased,1,29,3,1,29,3
+Q20,bisoprolol,dosage_adult,paraphrased,2,1,1,2,1,1
+Q21,hydrochlorothiazide,dosage_adult,direct,1,3,1,1,3,1
+Q22,spironolactone,dosage_adult,direct,1,5,1,1,5,1
+Q23,valsartan,dosage_adult,direct,1,7,2,1,7,2
+Q24,doxycycline,dosage_adult,paraphrased,5,1,2,5,1,1
+Q25,clindamycine,dosage_adult,paraphrased,2,5,2,2,5,2
