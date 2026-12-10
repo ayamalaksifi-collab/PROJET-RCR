@@ -1,0 +1,172 @@
+{
+  "generated_at_utc": "2026-12-10T13:00:30+00:00",
+  "nodes_total": 9072,
+  "edges_total": 9348,
+  "node_types": {
+    "Brand": 619,
+    "DCI": 40,
+    "SourceDocument": 108,
+    "PharmaceuticalForm": 131,
+    "Medicine": 40,
+    "Passage": 6414,
+    "Registration": 1015,
+    "Strength": 104,
+    "Contraindication": 98,
+    "Indication": 51,
+    "InteractionTerm": 452
+  },
+  "clinical_edges_total": 730,
+  "clinical_edges_by_type": {
+    "has_contraindication": 123,
+    "has_indication": 54,
+    "interacts_with": 553
+  },
+  "clinical_edges_verification": {
+    "extracted_not_manually_verified": 730
+  },
+  "queue_total": 162,
+  "queue_by_reason": {
+    "no_clear_bullet_structure": 34,
+    "ends_with_unresolved_cross_reference": 1,
+    "likely_dosage_table_or_fragment": 2,
+    "indication_candidate_ends_mid_phrase": 10,
+    "no_clear_indication_phrase": 3,
+    "indication_population_statement_without_specific_use": 4,
+    "interaction_text_without_clear_partner_heading": 108
+  },
+  "queue_unique_texts": 132,
+  "coverage": {
+    "has_contraindication": {
+      "edges": 123,
+      "medicines_with_edges": 12,
+      "medicines_in_queue": 24,
+      "queue_items": 37,
+      "medicines_with_neither": [
+        "M004",
+        "M014",
+        "M015",
+        "M016",
+        "M017",
+        "M018"
+      ]
+    },
+    "has_indication": {
+      "edges": 54,
+      "medicines_with_edges": 17,
+      "medicines_in_queue": 11,
+      "queue_items": 17,
+      "medicines_with_neither": [
+        "M004",
+        "M014",
+        "M015",
+        "M016",
+        "M017",
+        "M018",
+        "M019",
+        "M020",
+        "M021",
+        "M022",
+        "M023",
+        "M024",
+        "M025",
+        "M026",
+        "M028",
+        "M030",
+        "M035",
+        "M036",
+        "M038",
+        "M039",
+        "M040"
+      ]
+    },
+    "interacts_with": {
+      "edges": 553,
+      "medicines_with_edges": 26,
+      "medicines_in_queue": 23,
+      "queue_items": 108,
+      "medicines_with_neither": [
+        "M004",
+        "M014",
+        "M015",
+        "M016",
+        "M018",
+        "M030",
+        "M035",
+        "M036",
+        "M039",
+        "M040"
+      ]
+    }
+  },
+  "closure": {
+    "by_disposition": {
+      "closed_not_a_relation": 1,
+      "closed_split_pending_validation": 29,
+      "closed_duplicate": 30,
+      "closed_not_promoted": 102
+    },
+    "by_disposition_and_relation": {
+      "closed_not_a_relation|has_contraindication": 1,
+      "closed_split_pending_validation|has_contraindication": 29,
+      "closed_duplicate|has_contraindication": 6,
+      "closed_not_promoted|has_contraindication": 1,
+      "closed_not_promoted|has_indication": 15,
+      "closed_duplicate|has_indication": 2,
+      "closed_not_promoted|interacts_with": 86,
+      "closed_duplicate|interacts_with": 22
+    },
+    "still_open": 0,
+    "proposed_relations": 103,
+    "medicines_still_without_relation": {
+      "has_contraindication": [
+        "M004",
+        "M014",
+        "M015",
+        "M016",
+        "M017",
+        "M018"
+      ],
+      "has_indication": [
+        "M004",
+        "M011",
+        "M014",
+        "M015",
+        "M016",
+        "M017",
+        "M018",
+        "M019",
+        "M020",
+        "M021",
+        "M022",
+        "M023",
+        "M024",
+        "M025",
+        "M026",
+        "M028",
+        "M030",
+        "M035",
+        "M036",
+        "M037",
+        "M038",
+        "M039",
+        "M040"
+      ],
+      "interacts_with": [
+        "M004",
+        "M009",
+        "M010",
+        "M014",
+        "M015",
+        "M016",
+        "M018",
+        "M027",
+        "M030",
+        "M031",
+        "M035",
+        "M036",
+        "M039",
+        "M040"
+      ]
+    }
+  }
+}
