@@ -89,6 +89,11 @@ def add_edge(edges: dict[tuple[str, str, str], dict[str, Any]], *, subject_id: s
              extraction_method: str, verification_status: str,
              properties: dict[str, Any] | None = None) -> None:
     key = (subject_id, predicate, object_id)
+    properties = dict(properties or {})
+    if (subject_id.startswith("med:") and predicate in {
+        "has_indication", "has_contraindication", "has_adverse_effect", "interacts_with",
+    }):
+        properties.setdefault("evidence_scope", "medicine_specific")
     edge = {
         "edge_id": stable_edge_id(*key),
         "subject_id": subject_id,
@@ -312,7 +317,7 @@ def build_graph() -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str,
             "duplicate_passage_ids": [],
             "documents_linked_to_multiple_medicines": cross_medicine_documents,
             "clinical_edges_generated": 0,
-            "clinical_edge_policy": "Clinical candidate edges require a later section-aware extraction and remain extracted_not_manually_verified until manually checked.",
+            "clinical_edge_policy": "Clinical candidate edges require a later section-aware extraction, carry evidence_scope (medicine_specific for medicine-subject clinical relations), and remain extracted_not_manually_verified until manually checked.",
         },
     }
     return node_rows, edge_rows, metadata

@@ -53,7 +53,7 @@
     "duplicate_passage_ids": [],
     "documents_linked_to_multiple_medicines": {},
     "clinical_edges_generated": 730,
-    "clinical_edge_policy": "Clinical candidate relations retain source passage evidence and remain extracted_not_manually_verified until a human reviewer checks them."
+    "clinical_edge_policy": "Clinical candidate relations retain source passage evidence, carry evidence_scope (medicine_specific for medicine-subject clinical relations), and remain extracted_not_manually_verified until a human reviewer checks them."
   },
   "clinical_extraction": {
     "contraindications": {
@@ -113,5 +113,14 @@
     "source_version": "September 2023",
     "scope": "Only manually checked AINS class interactions from ANSM PDF page 24.",
     "safety_note": "These edges are class_level evidence and must never be presented as medicine-specific RCP facts."
+  },
+  "manual_clinical_reviews": {
+    "applied_at_utc": "2026-12-11T07:32:55.654528+00:00",
+    "review_log": "data/knowledge_graph/manual_clinical_reviews.jsonl",
+    "reviewed_edge_count": 1,
+    "review_ids": [
+      "MCR-20261211-M002-PREGNANCY-001"
+    ],
+    "policy": "Only the exact edge and source locations in the manual review log are marked manually_verified."
   }
 }

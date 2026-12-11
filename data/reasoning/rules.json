@@ -324,8 +324,8 @@
       ],
       "conclusion": "Display a numeric value only if the same number and compatible unit occur in a cited passage; otherwise block and flag it.",
       "otherwise": "No numeric claim is displayed.",
-      "implemented_by": "planned: final answer pipeline",
-      "status": "not_yet_connected_to_final_answer"
+      "implemented_by": "scripts/run_evidence_answer.py (numeric validation and cited graph-label fallback)",
+      "status": "active_for_answer_packets"
     },
     {
       "id": "R008",
@@ -338,8 +338,8 @@
       ],
       "conclusion": "Display the disagreement, retain the higher-authority source as the preferred evidence, and cite both sources.",
       "otherwise": "Do not claim a conflict when statements are not comparable.",
-      "implemented_by": "planned: source-reconciliation layer",
-      "status": "not_yet_executable_missing_conflict_annotations"
+      "implemented_by": "scripts/run_evidence_answer.py (authority-checked, annotation-gated source reconciliation)",
+      "status": "active_for_reviewed_M002_pregnancy_comparison; broader project claim coverage remains incomplete"
     }
   ]
 }

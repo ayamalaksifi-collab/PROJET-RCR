@@ -316,6 +316,7 @@ def build_candidate_layer(
                     "source_dataset": "data/processed/clinical_passages.jsonl",
                     "extraction_method": method,
                     "verification_status": "extracted_not_manually_verified",
+                    "properties": {"evidence_scope": "medicine_specific"},
                     "evidence": [],
                 })
                 item_evidence = evidence(passage)

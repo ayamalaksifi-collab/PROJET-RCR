@@ -191,7 +191,7 @@
       "name": "AFSSAPS (devenue ANSM) — Fiche d'aide à l'automédication : ibuprofène",
       "authority_rank": 3,
       "country": "France",
-      "url": null,
+      "url": "https://archive.ansm.sante.fr/content/download/13013/158482/version/2/file/fiche-ibuprofene.pdf",
       "access_method": "manual_download",
       "automation_status": "not_applicable",
       "collection_status": "collected",
@@ -200,7 +200,7 @@
       "limitations": [
         "Document de vulgarisation de 2008, pas un RCP ; ne remplace pas un RCP.",
         "Source étrangère : complément, jamais substitut d'une source algérienne.",
-        "URL d'origine non enregistrée."
+        "La copie locale est absente ; la référence officielle d'archive est enregistrée dans url."
       ],
       "files": [
         {
@@ -212,11 +212,11 @@
           "md5": "fb6ba687be2292de39e64f4cd17ab6e6"
         }
       ],
-      "issues": ["Fichier absent du dossier actuel : vérifier qu'il est toujours utilisé."]
+      "issues": ["Fichier absent du dossier local ; référence en ligne officielle utilisée pour la comparaison manuelle."]
     }
   ],
-  "updated_at_utc": "2026-12-03",
-  "update_note": "Mise à jour d'après registre_sources.csv et registre_documents.csv (40 médicaments couverts).",
+  "updated_at_utc": "2026-12-11",
+  "update_note": "Ajout de la référence officielle d’archive pour SRC005 lors de la revue comparative ibuprofène-grossesse ; les autres entrées n’ont pas été revues dans cette mise à jour.",
   "coverage_summary": {
     "medicines_in_scope": 40,
     "medicines_with_local_documents": 40,

@@ -36,6 +36,33 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def evidence_scope(edge: dict[str, Any]) -> str | None:
+    """Return an explicit scope for clinical relations; never guess a default."""
+    properties = edge.get("properties") or {}
+    declared = properties.get("evidence_scope")
+    if declared:
+        return declared
+    if edge.get("predicate") == "has_class_interaction" or str(edge.get("subject_id", "")).startswith("class:"):
+        return "class_level"
+    if str(edge.get("subject_id", "")).startswith("med:") and edge.get("predicate") in {
+        "has_indication", "has_contraindication", "has_adverse_effect", "interacts_with",
+    }:
+        return "medicine_specific"
+    return None
+
+
+def evidence_scope_counts(evidence: list[dict[str, Any]]) -> tuple[dict[str, int], dict[str, int]]:
+    scopes: dict[str, int] = {}
+    statuses: dict[str, int] = {}
+    for item in evidence:
+        relation = item.get("relation", {})
+        scope = relation.get("evidence_scope") or "unspecified"
+        status = relation.get("verification_status") or "unspecified"
+        scopes[scope] = scopes.get(scope, 0) + 1
+        statuses[status] = statuses.get(status, 0) + 1
+    return dict(sorted(scopes.items())), dict(sorted(statuses.items()))
+
+
 def normalize(value: str) -> str:
     value = unicodedata.normalize("NFKD", value)
     value = "".join(char for char in value if not unicodedata.combining(char))
@@ -166,7 +193,7 @@ def rank_evidence(question: str, edges: list[dict[str, Any]], nodes: dict[str, d
                 "object_id": edge["object_id"],
                 "object_label": label,
                 "verification_status": edge.get("verification_status"),
-                "evidence_scope": (edge.get("properties") or {}).get("evidence_scope", "medicine_specific"),
+                "evidence_scope": evidence_scope(edge),
                 "interaction_level": (edge.get("properties") or {}).get("interaction_level"),
                 "not_medicine_specific": (edge.get("properties") or {}).get("not_medicine_specific", False),
             },
@@ -340,6 +367,7 @@ def reason(question: str, rules_config: dict[str, Any], medicines: list[dict[str
             }
         trace.append({"step": 6, "action": "apply_explicit_rule", "rule_id": "R004", "result": "class_level_evidence_found", "evidence_relation_count": len(evidence)})
         distinct_passage_ids = sorted({record.get("evidence_passage_id") for item in evidence for record in item.get("evidence", []) if record.get("evidence_passage_id")})
+        scope_counts, status_counts = evidence_scope_counts(evidence)
         return {
             "status": "evidence_found",
             "message": "Class-level ANSM evidence was found through a displayed multi-hop path. It is not medicine-specific RCP evidence and must be presented as class-level information.",
@@ -353,8 +381,12 @@ def reason(question: str, rules_config: dict[str, Any], medicines: list[dict[str
             "evidence_summary": {
                 "graph_relations_found": len(evidence),
                 "distinct_source_passages_found": len(distinct_passage_ids),
-                "evidence_scope": "class_level",
-                "contains_extracted_not_manually_verified_evidence": False,
+                "evidence_scope_counts": scope_counts,
+                "verification_status_counts": status_counts,
+                "contains_extracted_not_manually_verified_evidence": any(
+                    item.get("relation", {}).get("verification_status") == "extracted_not_manually_verified"
+                    for item in evidence
+                ),
             },
         }
     wanted_relation = rule["graph_relation"]
@@ -439,6 +471,7 @@ def reason(question: str, rules_config: dict[str, Any], medicines: list[dict[str
         item["relation"].get("verification_status") == "extracted_not_manually_verified"
         for item in evidence
     )
+    scope_counts, status_counts = evidence_scope_counts(evidence)
     return {
         "status": "evidence_found",
         "message": (
@@ -458,6 +491,8 @@ def reason(question: str, rules_config: dict[str, Any], medicines: list[dict[str
             "graph_relations_found": len(evidence),
             "distinct_source_passages_found": len(distinct_passage_ids),
             "distinct_source_documents_found": len(distinct_document_ids),
+            "evidence_scope_counts": scope_counts,
+            "verification_status_counts": status_counts,
             "contains_extracted_not_manually_verified_evidence": manually_unverified,
         },
     }

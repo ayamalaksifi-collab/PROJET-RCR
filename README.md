@@ -53,6 +53,12 @@ py scripts/extract_graph_indications_interactions.py
 
 # After reviewing the preview, add candidates and evidence links to the graph
 py scripts/extract_graph_indications_interactions.py --apply
+
+# Build an auditable graph + hybrid retrieval evidence packet
+py scripts/run_evidence_answer.py --question "L'ibuprofène est-il contre-indiqué pendant la grossesse ?" --output data/reasoning/answer_packet.json
+
+# Optional Groq reformulation; requires GROQ_API_KEY in the project .env file
+py scripts/run_evidence_answer.py --question "L'ibuprofène est-il contre-indiqué pendant la grossesse ?" --generate
 ```
 
 The first semantic-retrieval run downloads the multilingual embedding model.
@@ -63,3 +69,5 @@ The graph extraction preview does not modify files. `--apply` updates
 `graph_metadata.json`. Clinical candidates remain unverified and retain their
 RCP passage, document, and page evidence; review ambiguous passages before
 treating candidates as validated facts.
+
+The integrated evidence flow is documented in [the knowledge graph guide](data/knowledge_graph/STRUCTURE.md). It runs graph reasoning before retrieval, abstains when the graph route has no evidence, and returns a cited evidence packet rather than medical advice. R007 validates displayed numbers against their own cited passages and falls back to a directly cited graph label if generated text fails citation checks. R008 checks manually reviewed, comparable claims against the authority ranks in the source registry; its current no-conflict assessment is limited to the M002 ibuprofen pregnancy claim pair.
