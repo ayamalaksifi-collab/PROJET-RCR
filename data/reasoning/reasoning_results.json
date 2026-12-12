@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T19:26:37.526607+00:00",
+  "generated_at_utc": "2026-12-11T20:12:32.518756+00:00",
   "rules_file": "data/reasoning/rules.json",
   "test_file": "data\\reasoning\\reasoning_test_questions.json",
   "evaluation": {
@@ -19,7 +19,7 @@
       "purpose": "A pregnancy context must return only the pregnancy-specific contraindication, not other items from the same RCP section.",
       "outcome": {
         "status": "evidence_found",
-        "message": "Evidence-backed graph relations found, but they are extracted_not_manually_verified and must not be presented as clinically validated facts. Any future LLM response must use only this evidence packet.",
+        "message": "Evidence-backed graph relations found. Any future LLM response must use only this evidence packet.",
         "medicine": {
           "medicine_id": "M002",
           "standardized_dci": "ibuprofène",
@@ -101,7 +101,7 @@
               "predicate": "has_contraindication",
               "object_id": "contraindication:grossesse_a_partir_du_debut_du_6eme_mois_au_dela_de_24_semaines_d_amenorrhee_voi_3e46d703554e",
               "object_label": "Grossesse, à partir du début du 6ème mois (au-delà de 24 semaines d’aménorrhée) (voir rubrique 4.6)",
-              "verification_status": "extracted_not_manually_verified",
+              "verification_status": "manually_verified",
               "evidence_scope": "medicine_specific",
               "interaction_level": null,
               "not_medicine_specific": false
@@ -137,7 +137,13 @@
           "graph_relations_found": 1,
           "distinct_source_passages_found": 1,
           "distinct_source_documents_found": 1,
-          "contains_extracted_not_manually_verified_evidence": true
+          "evidence_scope_counts": {
+            "medicine_specific": 1
+          },
+          "verification_status_counts": {
+            "manually_verified": 1
+          },
+          "contains_extracted_not_manually_verified_evidence": false
         }
       },
       "expected_outcome_matches": true
@@ -399,6 +405,12 @@
           "graph_relations_found": 3,
           "distinct_source_passages_found": 1,
           "distinct_source_documents_found": 1,
+          "evidence_scope_counts": {
+            "medicine_specific": 3
+          },
+          "verification_status_counts": {
+            "extracted_not_manually_verified": 3
+          },
           "contains_extracted_not_manually_verified_evidence": true
         }
       },
@@ -530,6 +542,12 @@
           "graph_relations_found": 1,
           "distinct_source_passages_found": 1,
           "distinct_source_documents_found": 1,
+          "evidence_scope_counts": {
+            "medicine_specific": 1
+          },
+          "verification_status_counts": {
+            "extracted_not_manually_verified": 1
+          },
           "contains_extracted_not_manually_verified_evidence": true
         }
       },
@@ -805,6 +823,12 @@
           "graph_relations_found": 1,
           "distinct_source_passages_found": 1,
           "distinct_source_documents_found": 1,
+          "evidence_scope_counts": {
+            "medicine_specific": 1
+          },
+          "verification_status_counts": {
+            "extracted_not_manually_verified": 1
+          },
           "contains_extracted_not_manually_verified_evidence": true
         }
       },
@@ -1018,7 +1042,12 @@
         "evidence_summary": {
           "graph_relations_found": 1,
           "distinct_source_passages_found": 1,
-          "evidence_scope": "class_level",
+          "evidence_scope_counts": {
+            "class_level": 1
+          },
+          "verification_status_counts": {
+            "manually_verified": 1
+          },
           "contains_extracted_not_manually_verified_evidence": false
         }
       },

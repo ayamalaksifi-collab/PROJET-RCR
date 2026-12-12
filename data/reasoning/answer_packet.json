@@ -1,7 +1,9 @@
 {
-  "schema_version": "1.0",
-  "created_at_utc": "2026-12-11T09:00:30.963457+00:00",
+  "schema_version": "1.1",
+  "created_at_utc": "2026-12-11T20:15:23.788333+00:00",
   "question": "L'ibuprofène est-il contre-indiqué pendant la grossesse ?",
+  "response_route": "graph_evidence",
+  "evidence_tier": "graph_manually_verified",
   "reasoning": {
     "status": "evidence_found",
     "message": "Evidence-backed graph relations found. Any future LLM response must use only this evidence packet.",
@@ -133,26 +135,11 @@
   },
   "retrieval": {
     "method": "BM25 + semantic RRF",
-    "status": "retrieved",
+    "status": "retrieved_supplemental",
     "results": [
       {
         "rank": 1,
-        "score": 19.787975,
-        "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01-01",
-        "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01",
-        "medicine_id": "M002",
-        "standardized_dci": "ibuprofène",
-        "section": "4.3. Contre-indications",
-        "page_start": 3,
-        "page_end": 3,
-        "text": "4.3. Contre-indications Ce médicament est contre-indiqué dans les situations suivantes :  hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,  grossesse, à partir du début du 6ème mois (au-delà de 24 semaines d’aménorrhée) (voir rubrique 4.6),",
-        "rrf_score": 0.01639344,
-        "bm25_rank": 1,
-        "semantic_rank": null
-      },
-      {
-        "rank": 2,
-        "score": 13.947066,
+        "score": 30.740167,
         "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-03-06",
         "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-03",
         "medicine_id": "M002",
@@ -161,12 +148,57 @@
         "page_start": 11,
         "page_end": 11,
         "text": " A partir du début du 6ème mois (au-delà de 24 semaines d'aménorrhée) : toute prise de ce médicament, même ponctuelle, est contre-indiquée.",
-        "rrf_score": 0.01612903,
+        "rrf_score": 0.03225806,
         "bm25_rank": 2,
-        "semantic_rank": null
+        "semantic_rank": 2
+      },
+      {
+        "rank": 2,
+        "score": 19.52156,
+        "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-02-01",
+        "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-02",
+        "medicine_id": "M002",
+        "standardized_dci": "ibuprofène",
+        "section": "4.6. Fertilité, grossesse et allaitement",
+        "page_start": 10,
+        "page_end": 10,
+        "text": " A partir de la 12ème semaine d’aménorrhée et jusqu’à la naissance, tous les AINS, par l’inhibition de la synthèse des prostaglandines, peuvent exposer le fœtus à une atteinte fonctionnelle rénale : o in utero pouvant s'observer dès 12 semaines d'aménorrhée (mise en route de la diurèse",
+        "rrf_score": 0.03100962,
+        "bm25_rank": 5,
+        "semantic_rank": 4
       },
       {
         "rank": 3,
+        "score": 34.402471,
+        "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01-01",
+        "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01",
+        "medicine_id": "M002",
+        "standardized_dci": "ibuprofène",
+        "section": "4.3. Contre-indications",
+        "page_start": 3,
+        "page_end": 3,
+        "text": "4.3. Contre-indications Ce médicament est contre-indiqué dans les situations suivantes :  hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,  grossesse, à partir du début du 6ème mois (au-delà de 24 semaines d’aménorrhée) (voir rubrique 4.6),",
+        "rrf_score": 0.03009207,
+        "bm25_rank": 1,
+        "semantic_rank": 13
+      },
+      {
+        "rank": 4,
+        "score": 10.405598,
+        "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-05-01",
+        "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-05",
+        "medicine_id": "M002",
+        "standardized_dci": "ibuprofène",
+        "section": "4.6. Fertilité, grossesse et allaitement",
+        "page_start": 11,
+        "page_end": 11,
+        "text": "Allaitement Les AINS passant dans le lait maternel, ce médicament est déconseillé chez la femme qui allaite.",
+        "rrf_score": 0.03009207,
+        "bm25_rank": 13,
+        "semantic_rank": 1
+      },
+      {
+        "rank": 5,
         "score": 12.157534,
         "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-01-01",
         "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-01",
@@ -176,39 +208,9 @@
         "page_start": 10,
         "page_end": 10,
         "text": "4.6. Fertilité, grossesse et allaitement Grossesse L’inhibition de la synthèse des prostaglandines par les AINS peut affecter le déroulement de la grossesse et/ou le développement de l’embryon ou du fœtus.",
-        "rrf_score": 0.01587302,
-        "bm25_rank": 3,
-        "semantic_rank": null
-      },
-      {
-        "rank": 4,
-        "score": 11.298685,
-        "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01-03",
-        "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01",
-        "medicine_id": "M002",
-        "standardized_dci": "ibuprofène",
-        "section": "4.3. Contre-indications",
-        "page_start": 3,
-        "page_end": 3,
-        "text": " hémorragie gastro-intestinale, hémorragie cérébro-vasculaire ou autre hémorragie en évolution,",
-        "rrf_score": 0.015625,
-        "bm25_rank": 4,
-        "semantic_rank": null
-      },
-      {
-        "rank": 5,
-        "score": 10.926375,
-        "retrieval_chunk_id": "RET-RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01-02",
-        "parent_passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-008-01",
-        "medicine_id": "M002",
-        "standardized_dci": "ibuprofène",
-        "section": "4.3. Contre-indications",
-        "page_start": 3,
-        "page_end": 3,
-        "text": " antécédents d'asthme déclenchés par la prise d'ibuprofène ou de substances d'activité proche telles que : autres AINS, acide acétylsalicylique,  antécédents d'hémorragie ou de perforation digestive au cours d'un précédent traitement par AINS,",
-        "rrf_score": 0.01538462,
-        "bm25_rank": 5,
-        "semantic_rank": null
+        "rrf_score": 0.02857726,
+        "bm25_rank": 9,
+        "semantic_rank": 11
       }
     ]
   },
@@ -223,6 +225,7 @@
       "page_end": 3,
       "verification_status": "manually_verified",
       "evidence_scope": "medicine_specific",
+      "citation_role": "graph_evidence",
       "text": "4.3. Contre-indications\nCe médicament est contre-indiqué dans les situations suivantes :\n hypersensibilité à la substance active ou à l’un des excipients mentionnés à la rubrique 6.1,\n grossesse, à partir du début du 6ème mois (au-delà de 24 semaines d’aménorrhée) (voir rubrique 4.6),\n antécédents d'asthme déclenchés par la prise d'ibuprofène ou de substances d'activité proche telles\nque : autres AINS, acide acétylsalicylique,\n antécédents d'hémorragie ou de perforation digestive au cours d'un précédent traitement par AINS,\n hémorragie gastro-intestinale, hémorragie cérébro-vasculaire ou autre hémorragie en évolution,\n ulcère peptique évolutif, antécédents d'ulcère peptique, hémorragie digestive ou antécédents\nd'hémorragie digestive récurrente (2 épisodes distincts, ou plus, d'hémorragie ou d'ulcération\nobjectivés),\n insuffisance hépatique sévère,\n insuffisance rénale sévère,\n insuffisance cardiaque sévère (Classe IV NYHA),\n lupus érythémateux disséminé,\n mifamurtide : aux doses élevées d’AINS, risque de moindre efficacité du mifamurtide (voir rubrique 4.5)."
     },
     {
@@ -240,6 +243,32 @@
     },
     {
       "citation_id": "C3",
+      "passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-02",
+      "source_document_id": null,
+      "section": "4.6. Fertilité, grossesse et allaitement",
+      "page_start": 10,
+      "page_end": 10,
+      "verification_status": null,
+      "evidence_scope": "medicine_specific",
+      "citation_role": "retrieval_only_context",
+      "text": " A partir de la 12ème semaine d’aménorrhée et jusqu’à la naissance, tous les AINS, par l’inhibition de la synthèse des prostaglandines, peuvent exposer le fœtus à une atteinte fonctionnelle rénale : o in utero pouvant s'observer dès 12 semaines d'aménorrhée (mise en route de la diurèse",
+      "retrieval_only": true
+    },
+    {
+      "citation_id": "C4",
+      "passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-05",
+      "source_document_id": null,
+      "section": "4.6. Fertilité, grossesse et allaitement",
+      "page_start": 11,
+      "page_end": 11,
+      "verification_status": null,
+      "evidence_scope": "medicine_specific",
+      "citation_role": "retrieval_only_context",
+      "text": "Allaitement Les AINS passant dans le lait maternel, ce médicament est déconseillé chez la femme qui allaite.",
+      "retrieval_only": true
+    },
+    {
+      "citation_id": "C5",
       "passage_id": "RCP-M002-IBUPROFENE_ALMUS_400_MG_COMPRIME_PEL-031c955ce5-011-01",
       "source_document_id": null,
       "section": "4.6. Fertilité, grossesse et allaitement",
